@@ -32,8 +32,7 @@
 #                  sortieren, sonst bricht das Skript ab.
 #   EXTRA_SSH_KEY  weitere Public-Key-Datei, wird nur lokal eingebacken. Jede
 #                  Zeile ssh-rsa oder ssh-ed25519 kommt hinein, andere fallen mit
-#                  Warnung heraus. dropbear 2019.78 ueberliest ed25519; fuer
-#                  Testbauten mit neuerem dropbear (local-hooks/dropbear-ed25519.sh)
+#                  Warnung heraus (dropbear 2020.81 ohne ECDSA)
 #   JOBS           make -j (Vorgabe: Kerne)
 #   POST_HOOK      Skript unter $ROOT, das nach den post-update-Patches im
 #                  gluon/-Verzeichnis laeuft (A/B-Testbauten, z. B. Puffergroessen;
@@ -120,13 +119,15 @@ for r in $PATCHREPOS; do
 done
 fi
 
-# Nur ssh-rsa-Zeilen durchlassen (dropbear 2019.78 der Sackgasse kennt kein ed25519/ecdsa)
-nur_rsa() {
+# Nur ssh-rsa- und ssh-ed25519-Zeilen durchlassen. dropbear der Sackgasse ist
+# seit gluon-patches-fixes d621e48 (security/dropbear-2020.81) 2020.81 mit
+# ed25519, ohne ECDSA (04.12.2026); vorher kannte 2019.78 nur RSA.
+nur_rsa_ed25519() {
   local l
   while IFS= read -r l; do
     case "$l" in
-      *"'ssh-rsa "*|*"''"*) printf '%s\n' "$l" ;;
-      *ssh-*) echo "WARNUNG: kein ssh-rsa, nicht eingebaut: ${l:0:40}..." >&2 ;;
+      *"'ssh-rsa "*|*"'ssh-ed25519 "*|*"''"*) printf '%s\n' "$l" ;;
+      *ssh-*|*ecdsa-*) echo "WARNUNG: weder ssh-rsa noch ssh-ed25519, nicht eingebaut: ${l:0:40}..." >&2 ;;
       *) printf '%s\n' "$l" ;;
     esac
   done
@@ -144,7 +145,7 @@ site_bauen() {
   cp -r -L "$ROOT/templates/$TEMPLATE" "$SITEDIR"
   rep() { find "$SITEDIR" -type f -print0 | xargs -0 sed -i "s;$1;$2;g"; }
   us() { echo "$1" | sed -e 's/_/ /g'; }
-  SSHKEYS="$(nur_rsa < "$ROOT/buildkeys/${C[31]}")"
+  SSHKEYS="$(nur_rsa_ed25519 < "$ROOT/buildkeys/${C[31]}")"
   if [ -n "${EXTRA_SSH_KEY:-}" ]; then
     local k n=0
     while IFS= read -r k; do
