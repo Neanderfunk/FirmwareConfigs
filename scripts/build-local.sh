@@ -30,9 +30,10 @@
 #   RELBRANCH      Autoupdater-Branch und Spalte 1 der sites-Zeile (Vorgabe broken).
 #                  Mit RELBRANCH=sackgasse muss SBRANCH ueber 24111216sackgasse
 #                  sortieren, sonst bricht das Skript ab.
-#   EXTRA_SSH_KEY  weitere Public-Key-Datei, wird nur lokal eingebacken; wie die
-#                  Schluessel aus buildkeys/ nur ssh-rsa (dropbear 2019.78 kennt
-#                  nichts anderes), andere Zeilen fallen mit Warnung heraus
+#   EXTRA_SSH_KEY  weitere Public-Key-Datei, wird nur lokal eingebacken. Jede
+#                  Zeile ssh-rsa oder ssh-ed25519 kommt hinein, andere fallen mit
+#                  Warnung heraus. dropbear 2019.78 ueberliest ed25519; fuer
+#                  Testbauten mit neuerem dropbear (local-hooks/dropbear-ed25519.sh)
 #   JOBS           make -j (Vorgabe: Kerne)
 #   POST_HOOK      Skript unter $ROOT, das nach den post-update-Patches im
 #                  gluon/-Verzeichnis laeuft (A/B-Testbauten, z. B. Puffergroessen;
@@ -145,12 +146,16 @@ site_bauen() {
   us() { echo "$1" | sed -e 's/_/ /g'; }
   SSHKEYS="$(nur_rsa < "$ROOT/buildkeys/${C[31]}")"
   if [ -n "${EXTRA_SSH_KEY:-}" ]; then
-    if grep -q '^ssh-rsa ' "$EXTRA_SSH_KEY"; then
-      SSHKEYS="$SSHKEYS
-  	  '$(grep -m1 '^ssh-rsa ' "$EXTRA_SSH_KEY")',"
-    else
-      echo "WARNUNG: EXTRA_SSH_KEY ist kein ssh-rsa-Schluessel, nicht eingebaut" >&2
-    fi
+    local k n=0
+    while IFS= read -r k; do
+      case "$k" in
+        'ssh-rsa '*|'ssh-ed25519 '*) SSHKEYS="$SSHKEYS
+  	  '$k',"; n=$((n + 1)) ;;
+        ''|'#'*) ;;
+        *) echo "WARNUNG: Zeile in EXTRA_SSH_KEY ist weder ssh-rsa noch ssh-ed25519, nicht eingebaut" >&2 ;;
+      esac
+    done < "$EXTRA_SSH_KEY"
+    [ "$n" -gt 0 ] || echo "WARNUNG: EXTRA_SSH_KEY enthaelt keinen brauchbaren Schluessel" >&2
   fi
   rep SBRANCH "$SBRANCH"; rep RELBRANCH "$RELBRANCH"; rep GLUONBRANCH "${C[1]}"
   rep SITECODE "${C[3]}"; rep DOMAINNR "${C[4]}"; rep SITESMALL "${C[5]}"; rep SITEBIG "${C[6]}"
