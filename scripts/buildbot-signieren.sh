@@ -15,7 +15,8 @@
 # Ubuntu 20.04 nicht als Paket. build-local.sh ruft es nach dem Container auf.
 #
 # Der Buildbot-Schluessel ist absichtlich oeffentlich und zaehlt als eine von
-# good_signatures = 3; fuers Feld braucht es weiterhin zwei Menschen.
+# good_signatures = 4; fuers Feld braucht es dazu zwei Menschen und den
+# Ort-Schluessel Neanderfunk.
 
 set -o errexit -o nounset -o pipefail
 

@@ -63,8 +63,8 @@ nach dem Container auf dem Host, auch nach einem Fehler für das, was fertig
 ist; es braucht `ecdsautils` auf dem Host (im Ubuntu-20.04-Container gibt es
 das Paket nicht). Ein zweiter Aufruf unterschreibt nichts doppelt.
 Einen älteren Lauf nachträglich: `scripts/buildbot-signieren.sh <SBRANCH>`. Der Buildbot zählt als eine der
-drei Signaturen (`good_signatures = 3`), fürs Feld braucht es weiter zwei
-Menschen. `site/` ist die zusammengebaute Site, mit
+vier Signaturen (`good_signatures = 4` seit 05.12.2026, vorher 3), fürs Feld
+braucht es dazu zwei Menschen und den Ort-Schlüssel `Neanderfunk`. `site/` ist die zusammengebaute Site, mit
 der Gluon gebaut hat (seit 27.11.2026; vorher lag sie nur in `assembled/<site>/`,
 und das überschreibt jeder Bau). Für einen älteren Lauf nachtragen, mit dem
 Checkout auf dem Stand des Laufs:
