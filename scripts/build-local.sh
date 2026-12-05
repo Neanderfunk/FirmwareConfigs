@@ -50,6 +50,9 @@
 #      Logs: build-<SBRANCH>-<template>-<target>.log; mit --alle laeuft es bei
 #      einem Fehler mit der naechsten Domain weiter, Zusammenfassung am Ende
 #      und in images/<SBRANCH>/build-summary.txt.
+#   7. ausserhalb des Containers: scripts/buildbot-signieren.sh setzt die
+#      Buildbot-Signatur in jedes <RELBRANCH>.manifest des Laufs, das noch
+#      keine hat (wie esign im 2025.1-Bau). Braucht ecdsautils auf dem Host.
 
 set -o errexit -o nounset -o pipefail
 
@@ -62,14 +65,32 @@ if [ "${IN_CONTAINER:-}" != 1 ]; then
     EXTRA_SSH_KEY="$(readlink -f "$EXTRA_SSH_KEY")"
     EXTRA=(-v "$EXTRA_SSH_KEY:/extra-ssh-key.pub:ro" -e EXTRA_SSH_KEY=/extra-ssh-key.pub)
   fi
+  SBRANCH="${SBRANCH:-24$(date +%m%d%H)bro}"
+  RELBRANCH="${RELBRANCH:-broken}"
+  # Buildbot-Signatur (Schritt 7) laeuft hier draussen, im Container gibt es
+  # kein ecdsautils. Fehlt es, gleich abbrechen statt nach Stunden.
+  SIGNIEREN=1
+  [ "$1" = --nur-site ] && SIGNIEREN=0
+  if [ "$SIGNIEREN" = 1 ]; then
+    for w in ecdsasign ecdsaverify; do
+      command -v "$w" >/dev/null || { echo "$w fehlt (Paket ecdsautils), gebraucht fuer die Buildbot-Signatur" >&2; exit 1; }
+    done
+  fi
   # Nur ein Lauf je Baum: gluon/ wird zu Beginn ausgecheckt und gereinigt, ein
-  # zweiter Lauf zerstoert den ersten. Die Sperre haelt der docker-Client (fd 9).
+  # zweiter Lauf zerstoert den ersten. Die Sperre haelt diese Shell (fd 9), der
+  # docker-Client erbt sie.
   exec 9>"$ROOT/build.lock"
   flock -n 9 || { echo "In $ROOT laeuft schon ein Bau (build.lock): dessen Ende abwarten oder einen zweiten Baum klonen" >&2; exit 1; }
-  exec docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e IN_CONTAINER=1 \
-    -e SBRANCH="${SBRANCH:-24$(date +%m%d%H)bro}" -e RELBRANCH="${RELBRANCH:-broken}" \
+  rc=0
+  docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e IN_CONTAINER=1 \
+    -e SBRANCH="$SBRANCH" -e RELBRANCH="$RELBRANCH" \
     -e JOBS="${JOBS:-$(nproc)}" -e POST_HOOK="${POST_HOOK:-}" "${EXTRA[@]}" \
-    -v "$ROOT:$ROOT" -w "$ROOT" nf-gluon2021-build "$ROOT/scripts/build-local.sh" "$@"
+    -v "$ROOT:$ROOT" -w "$ROOT" nf-gluon2021-build "$ROOT/scripts/build-local.sh" "$@" || rc=$?
+  # 7. auch nach einem Fehler: was fertig ist, bekommt seine Signatur
+  if [ "$SIGNIEREN" = 1 ] && [ -d "$ROOT/images/$SBRANCH" ]; then
+    "$ROOT/scripts/buildbot-signieren.sh" "$SBRANCH" "$RELBRANCH" || { [ "$rc" != 0 ] || rc=1; }
+  fi
+  exit "$rc"
 fi
 
 NURSITE=0
