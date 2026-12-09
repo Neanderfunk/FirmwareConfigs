@@ -3,7 +3,8 @@
 **Neanderfunk-Firmware auf Basis von Gluon v2025.1.3**
 
 Version `26120519sta`. Rund 800 Router laufen damit seit dem Abend des
-08.12.2026.
+08.12.2026. Zum Beitrag im Blog:
+[Schneller online im Freifunk: Der Router vergibt die Adressen jetzt selbst](https://neanderfunk.de/schneller-online-im-freifunk-der-router-vergibt-die-adressen-jetzt-selbst/)
 
 **Wo es die Firmware gibt:**
 
