@@ -55,7 +55,8 @@ Rückmeldungen bitte an:
 ## Bekannte Einschränkungen
 
 - Ein Gerät übernimmt den neuen Wert erst, wenn es sich seine Adresse neu
-  holt. Wer nach dem Update noch hängende Seiten sieht: WLAN am Gerät einmal
-  aus- und wieder einschalten.
+  holt. Tun muss dafür niemand etwas: Seit dem Abend des 09.12.2026 gleichen
+  die Supernodes den Fehler schon aus, ohne dass sich ein Gerät neu verbinden
+  muss. Dieses Update behebt ihn zusätzlich direkt im Router.
 - Alles Weitere wie bei
   [`26120519sta`](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2025.1.3-11-gac283df_26120519sta).
