@@ -88,6 +88,11 @@ packages {
 
 -- "all devices" section finished
 
+-- Die Karte (karte.neanderfunk.de) liest lowmem_dualradio, lowmem_singleradio,
+-- lowflash und usb_wenig_flash (usb-geraete.lua) per Name aus dem Zweig
+-- v2025.1.x. Umbenennen oder Verschieben nur mit Bescheid an die Karte,
+-- sonst bleibt sie beim alten Stand.
+
 -- 64 MB RAM und zwei Radios: RAM-Druck bis zum OOM. Auf dem Archer C25 v1
 -- (ath9k + ath10k) bleiben fuer den Datei-Cache rund 3 MB, jeder Cron-Job
 -- laedt Lua dann vom Flash (Paketfeed-Session, 12.09.2026). Gluon fuehrt die
