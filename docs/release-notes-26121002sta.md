@@ -4,6 +4,7 @@
 
 Version `26121002sta`. Ein kleines Update zu `26120519sta`: Es behebt einen
 Fehler bei der Adressvergabe durch den Router, sonst ändert sich nichts.
+Rund 820 Router laufen damit seit dem frühen Morgen des 11.12.2026.
 
 **Wo es die Firmware gibt:**
 
