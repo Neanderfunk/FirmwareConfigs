@@ -325,7 +325,9 @@ pkgs_pci = {
 -- ihn bei jedem Bau und erzeugt die Liste neu, wenn er nicht passt. Meldet
 -- der Bau das, die Fassung hier nachziehen (Diff zeigt, wer USB gewinnt oder
 -- verliert). lowflash (oben) bleibt zusaetzlich aussen vor: dort ist die
--- Factory-Partition knapp, nicht IMAGE_SIZE.
+-- Factory-Partition knapp, nicht IMAGE_SIZE. lowmem_64m ebenso (adorfer
+-- 11.12.2026): auf 64-MB-Geraeten wie dem R6120 hat USB keinen sinnvollen
+-- Einsatz, die autoladenden Module kosten nur RAM.
 -- x86 und armsr (auch VMs), bcm27xx, rockchip, mvebu, sunxi und kirkwood
 -- haben den USB-Host im Kernel und ihren Device-Tree nur im Kernel; dort
 -- entscheidet das Target, nicht die Liste.
@@ -333,7 +335,7 @@ local usb_port, usb_wenig_flash = include('usb-geraete.lua')
 include_usb = target('x86') or target('armsr') or target('bcm27xx')
     or target('rockchip') or target('mvebu') or target('sunxi')
     or target('kirkwood')
-    or (usb_port and not usb_wenig_flash and not lowflash)
+    or (usb_port and not usb_wenig_flash and not lowflash and not lowmem_64m)
 
 -- rtl838x has no USB support as of Gluon v2023.2
 if target('realtek', 'rtl838x') then
