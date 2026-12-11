@@ -219,7 +219,9 @@ usb_list_refresh ()
   echo "  Liste: ${have#-- }"
   echo "  Bau:   ${want#-- }"
 
-  cache="$(cd "$GLUON_DIR/.." && pwd)/usb-geraete-cache/$(printf '%s' "$want" | md5sum | cut -c1-16).lua"
+  # Schluessel: Stempel plus Erzeuger-Skript, damit eine Liste aus einer
+  # aelteren Skriptfassung (anderes Format) nie aus dem Cache kommt.
+  cache="$(cd "$GLUON_DIR/.." && pwd)/usb-geraete-cache/$({ printf '%s' "$want"; cat "$GLUON_DIR/../scripts/usb-geraete.py"; } | md5sum | cut -c1-16).lua"
   if [ ! -f "$cache" ]; then
     mkdir -p -- "$(dirname "$cache")"
     tmp="$cache.tmp.$$"

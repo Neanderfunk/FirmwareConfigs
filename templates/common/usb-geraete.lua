@@ -2,9 +2,11 @@
 -- Stand: gluon=ac283dfb5aa7 openwrt=34fa4b1af5a3 hardware=24b448e0027e
 -- Gluon-Geraete mit USB-Port: OpenWrt-Profil bringt einen USB-Host-Treiber
 -- mit UND der Device-Tree schaltet einen USB-Knoten ein.
--- Eingebunden von image-customization.lua per include().
+-- Eingebunden von image-customization.lua per include(); gibt zwei
+-- Werte zurueck: usb_port (Liste 1) und usb_wenig_flash (Liste 2, die
+-- Geraete aus Liste 1 mit IMAGE_SIZE unter 10240k).
 -- ohne Device-Tree im OpenWrt-Baum, nur nach Paketen: mediatek-filogic: bananapi-bpi-r3
-return device({
+local usb_port = device({
     -- ath79-generic
     'alfa-network-ap121f',
     'buffalo-wzr-hp-ag300h',
@@ -190,3 +192,42 @@ return device({
     'tp-link-tl-wr902ac-v4',
     'vocore2',
 })
+
+-- davon mit weniger als 10240k Firmware-Platz (IMAGE_SIZE)
+local usb_wenig_flash = device({
+    -- ath79-generic
+    'd-link-dir-505',  -- 7680k
+    'd-link-dir825b1',  -- 7808k
+    'librerouter-v1',  -- 7936k
+    'netgear-wndr3700',  -- 7680k
+    'netgear-wnr2200-8m',  -- 7808k
+    'openmesh-a40',  -- 7808k
+    'openmesh-a60',  -- 7808k
+    'tp-link-archer-d50-v1',  -- 7808k
+    'tp-link-tl-wdr3500-v1',  -- 8000k
+    'tp-link-tl-wdr3600-v1',  -- 8000k
+    'tp-link-tl-wdr4300-v1',  -- 8000k
+    'tp-link-tl-wr810n-v1',  -- 8000k
+    'tp-link-tl-wr902ac-v1',  -- 7360k
+    'tp-link-tl-wr1043nd-v2',  -- 8000k
+    'tp-link-tl-wr1043nd-v3',  -- 8000k
+    'tp-link-tl-wr2543n-nd',  -- 8000k
+    'ubiquiti-rocket-m-xm',  -- 7448k
+    -- lantiq-xrx200_legacy
+    'tp-link-td-w8970',  -- 7680k
+    'tp-link-td-w8980',  -- 7680k
+    -- ramips-mt7620
+    'nexx-wt3020-8m',  -- 7872k
+    'tp-link-archer-c2-v1',  -- 7808k
+    'tp-link-archer-c20-v1',  -- 7808k
+    'tp-link-archer-c20i',  -- 7808k
+    'tp-link-archer-c50-v1',  -- 7808k
+    -- ramips-mt76x8
+    'tp-link-tl-mr3020-v3',  -- 7808k
+    'tp-link-tl-mr3420-v5',  -- 7808k
+    'tp-link-tl-mr6400-v5',  -- 7808k
+    'tp-link-tl-wr902ac-v3',  -- 7808k
+    'tp-link-tl-wr902ac-v4',  -- 7808k
+})
+
+return usb_port, usb_wenig_flash

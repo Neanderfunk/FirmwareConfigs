@@ -311,66 +311,32 @@ pkgs_pci = {
     'kmod-bnx2', -- Broadcom NetExtreme BCM5706/5708/5709/5716
 }
 
--- USB nur auf Geraeten mit USB-Port (adorfer 01.10.2026). Frueher stand hier
--- "include_usb = true" mit Ausnahmelisten (Muster aus ffac/Eulenfunk); damit
--- bekamen mt7621, filogic, ipq40xx & Co. USB-Treiber und die
--- Config-Mode-Seite fuer USB-WAN auch ohne Port (Mi Router 4A, WR3000, M60,
--- NWA50AX ...). Die Liste usb-geraete.lua erzeugt scripts/usb-geraete.py aus
--- OpenWrt (Profilpakete und Device-Tree). Zeile 2 traegt den Stand (Gluon,
--- OpenWrt-Pin, gluon-patches-hardware); prepare.sh vergleicht ihn bei jedem
--- Bau und erzeugt die Liste neu, wenn er nicht passt. Meldet der Bau das, die
--- Fassung hier nachziehen (Diff zeigt, wer USB gewinnt oder verliert). x86 und armsr (auch VMs), bcm27xx,
--- rockchip, mvebu, sunxi und kirkwood haben den USB-Host im Kernel und ihren
--- Device-Tree nur im Kernel; dort entscheidet das Target, nicht die Liste.
+-- USB nur auf Geraeten mit USB-Port und genug Flash (adorfer 01.10.2026,
+-- Flash-Regel 11.12.2026). Frueher stand hier "include_usb = true" mit
+-- Ausnahmelisten (Muster aus ffac/Eulenfunk); damit bekamen mt7621, filogic,
+-- ipq40xx & Co. USB-Treiber und die Config-Mode-Seite fuer USB-WAN auch ohne
+-- Port (Mi Router 4A, WR3000, M60, NWA50AX ...), und die Ausnahmelisten fuer
+-- ath79, mt76x8 und mt7620 nahmen auch Geraeten mit 16 MB und mehr den
+-- USB-Teil (UniFi AC Pro, WNDR3800, Buffalo mit 32 MB ...).
+-- usb-geraete.lua erzeugt scripts/usb-geraete.py aus OpenWrt und liefert zwei
+-- Listen: usb_port (Profilpakete und Device-Tree) und usb_wenig_flash (davon
+-- die Geraete mit IMAGE_SIZE unter 10 MB, also 8-MB-Flash). Zeile 2 traegt den
+-- Stand (Gluon, OpenWrt-Pin, gluon-patches-hardware); prepare.sh vergleicht
+-- ihn bei jedem Bau und erzeugt die Liste neu, wenn er nicht passt. Meldet
+-- der Bau das, die Fassung hier nachziehen (Diff zeigt, wer USB gewinnt oder
+-- verliert). lowflash (oben) bleibt zusaetzlich aussen vor: dort ist die
+-- Factory-Partition knapp, nicht IMAGE_SIZE.
+-- x86 und armsr (auch VMs), bcm27xx, rockchip, mvebu, sunxi und kirkwood
+-- haben den USB-Host im Kernel und ihren Device-Tree nur im Kernel; dort
+-- entscheidet das Target, nicht die Liste.
+local usb_port, usb_wenig_flash = include('usb-geraete.lua')
 include_usb = target('x86') or target('armsr') or target('bcm27xx')
     or target('rockchip') or target('mvebu') or target('sunxi')
-    or target('kirkwood') or include('usb-geraete.lua')
+    or target('kirkwood')
+    or (usb_port and not usb_wenig_flash and not lowflash)
 
 -- rtl838x has no USB support as of Gluon v2023.2
-if target('realtek', 'rtl838x') or target('ramips', 'mt7620') then
-    include_usb = false
-end
-
--- 7M usable firmware space + USB port
-if target('ath79', 'generic') and not device({
-    'devolo-wifi-pro-1750e',
-    'gl.inet-gl-ar150',
-    'gl.inet-gl-ar300m-lite',
-    'gl.inet-gl-ar750',
-    'joy-it-jt-or750i',
-    'netgear-wndr3700-v2',
-    'tp-link-archer-a7-v5',
-    'tp-link-archer-c5-v1',
-    'tp-link-archer-c7-v2',
-    'tp-link-archer-c7-v5',
-    'tp-link-archer-c59-v1',
-    'tp-link-tl-wr842n-v3',
-    'tp-link-tl-wr1043nd-v4',
-    'tp-link-tl-wr1043n-v5',
-}) then
-    include_usb = false
-end
-
-if target('ramips', 'mt76x8') and not device({
-    'gl-mt300n-v2',
-    'gl.inet-microuter-n300',
-    'netgear-r6120',
-    'ravpower-rp-wd009',
-}) then
-    include_usb = false
-end
-
-
--- 7M usable firmware space + USB port
-if device({
-    'avm-fritz-box-7412',
-    'tp-link-td-w8970',
-    'tp-link-td-w8980',
-    'gl-mt300n-v2',
-    'gl.inet-microuter-n300',
-    'netgear-r6120',
-    'ravpower-rp-wd009'
-}) then
+if target('realtek', 'rtl838x') then
     include_usb = false
 end
 
