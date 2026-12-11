@@ -121,14 +121,42 @@ local lowmem_dualradio = device({
     'tp-link-archer-c50-v3',           -- mt7603 + mt76x2 (ramips-mt76x8)
     'cudy-wr1000',                     -- mt7603 + mt76x2 (ramips-mt76x8)
     'tp-link-archer-c20i',             -- rt2800soc + mt76x0e (ramips-mt7620)
+    -- ergaenzt 11.12.2026 aus der Geraetedatenbank (ram_mb 64, zwei Funkchips):
+    'openmesh-om5p-an',  -- ath79-generic
+    'mikrotik-routerboard-wap-g-5hact2hnd',  -- ath79-mikrotik
+    'tp-link-td-w8980',  -- lantiq-xrx200_legacy, broken
+    'asus-rt-ac51u',  -- ramips-mt7620
+    'netgear-ex3700',  -- ramips-mt7620
+    'netgear-ex6130',  -- ramips-mt7620
+    'tp-link-archer-c2-v1',  -- ramips-mt7620
+    'tp-link-archer-c20-v1',  -- ramips-mt7620
+    'tp-link-archer-c50-v1',  -- ramips-mt7620
+    'netgear-ex6150',  -- ramips-mt7621
+    'netgear-r6020',  -- ramips-mt76x8
+    'ravpower-rp-wd009',  -- ramips-mt76x8
+    'tp-link-archer-c20-v4',  -- ramips-mt76x8
+    'tp-link-archer-c20-v5',  -- ramips-mt76x8
+    'tp-link-archer-c50-v4',  -- ramips-mt76x8
+    'tp-link-archer-c50-v6-ca-eu-ru',  -- ramips-mt76x8
+    'tp-link-re200-v2',  -- ramips-mt76x8
+    'tp-link-re200-v3',  -- ramips-mt76x8
+    'tp-link-re200-v4',  -- ramips-mt76x8
+    'tp-link-tl-wr902ac-v3',  -- ramips-mt76x8
+    'tp-link-tl-wr902ac-v4',  -- ramips-mt76x8
+    'xiaomi-mi-router-4a-100m-edition',  -- ramips-mt76x8
+    'xiaomi-mi-router-4a-100m-international-edition',  -- ramips-mt76x8
+    'xiaomi-mi-router-4a-100m-international-edition-v2',  -- ramips-mt76x8
+    'xiaomi-mi-ra75',  -- ramips-mt76x8, broken
 })
 
 -- Geraete mit 64 MB RAM und nur einem Funkteil. Sie thrashen nicht wie die
 -- Dualband-Geraete (77-81 % Speicher, load unter 0,1), sind aber dieselbe
 -- Speicherklasse: 134 im Feld, vor allem die 1043-Familie und die CPE210.
 -- Quelle der Liste: werkzeug-Erhebung geraete-ram.tsv (RAM je Geraet aus den
--- Gluon-Targets und dem OpenWrt-ToH). Nur ath79 ist darin vollstaendig;
--- Einzelradio-Geraete anderer Targets fehlen also noch.
+-- Gluon-Targets und dem OpenWrt-ToH), am 11.12.2026 ergaenzt aus der
+-- Geraetedatenbank (ram_mb, wlan_chips; adorfer: alle 64-MB-Geraete
+-- einschraenken). Beide Listen decken damit alle gebauten Geraete mit 64 MB
+-- ab, die in der Datenbank stehen; neue Geraete mit 64 MB hier nachtragen.
 local lowmem_singleradio = device({
     'alfa-network-ap121f',
     'avm-fritz-wlan-repeater-450e',
@@ -160,6 +188,38 @@ local lowmem_singleradio = device({
     'tp-link-wbs210-v2',
     'ubiquiti-nanostation-loco-m-xw',  -- 1x ath9k; deckt den Alias NanoBeam M5 XW mit ab
     'ubiquiti-unifi-ap-outdoor+',
+    -- ergaenzt 11.12.2026 aus der Geraetedatenbank (ram_mb 64, ein Funkchip):
+    'buffalo-wzr-hp-g300nh-rtl8366s',  -- ath79-generic
+    'buffalo-wzr-hp-g450h-wzr-450hp',  -- ath79-generic
+    'd-link-dap-1365-a1',  -- ath79-generic
+    'gl.inet-6416',  -- ath79-generic
+    'openmesh-om2p-v1',  -- ath79-generic
+    'plasma-cloud-pa300e',  -- ath79-generic
+    'tp-link-cpe510-v1',  -- ath79-generic
+    'tp-link-cpe510-v3',  -- ath79-generic
+    'tp-link-tl-wr810n-v1',  -- ath79-generic
+    'tp-link-tl-wr842n-v3',  -- ath79-generic
+    'tp-link-tl-wr2543n-nd',  -- ath79-generic
+    'tp-link-wbs510-v1',  -- ath79-generic
+    'ubiquiti-nanostation-m-xw',  -- ath79-generic
+    'ubiquiti-rocket-m-xm',  -- ath79-generic
+    'ubiquiti-unifi-ap',  -- ath79-generic
+    'mikrotik-routerboard-951ui-2nd-hap',  -- ath79-mikrotik
+    'mikrotik-routerboard-wapr-2nd',  -- ath79-mikrotik
+    'mikrotik-routerboard-mapl-2nd',  -- ath79-mikrotik
+    'arcadyan-vgv7510kw22',  -- lantiq-xrx200
+    'tp-link-td-w8970',  -- lantiq-xrx200_legacy
+    'avm-fritz-box-7312',  -- lantiq-xway
+    'netgear-dgn3500b',  -- lantiq-xway
+    'gl-mt300n',  -- ramips-mt7620
+    'nexx-wt3020-8m',  -- ramips-mt7620
+    'gl.inet-vixmini',  -- ramips-mt76x8
+    'tp-link-tl-mr3020-v3',  -- ramips-mt76x8
+    'tp-link-tl-mr3420-v5',  -- ramips-mt76x8
+    'tp-link-tl-mr6400-v5',  -- ramips-mt76x8
+    'tp-link-tl-wa801nd-v5',  -- ramips-mt76x8
+    'tp-link-tl-wr841n-v13',  -- ramips-mt76x8
+    'xiaomi-mi-router-4c',  -- ramips-mt76x8
 })
 
 local lowmem_64m = lowmem_dualradio or lowmem_singleradio
