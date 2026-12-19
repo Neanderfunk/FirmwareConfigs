@@ -17,3 +17,4 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   Zusatzpakete, dafür stabiler).
 - Domainhelper 0.17 und respondd 3: der letzte Domainwechsel nennt die
   Schnittstelle, Brücken melden eigenen VPN-Zugang und Nachbar-Uplink.
+- domainhelper/offlinescan: Eingabeformate von Nachbarn und Scans strenger.
