@@ -18,3 +18,5 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 - Domainhelper 0.17 und respondd 3: der letzte Domainwechsel nennt die
   Schnittstelle, Brücken melden eigenen VPN-Zugang und Nachbar-Uplink.
 - domainhelper/offlinescan: Eingabeformate von Nachbarn und Scans strenger.
+- Config-Mode: Begrüßung ohne "Nachbar-Communities", die Firmware ist für
+  die Orte in der Auswahl darunter (Wortlaut Content).

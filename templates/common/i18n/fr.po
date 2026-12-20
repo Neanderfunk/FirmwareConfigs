@@ -10,7 +10,7 @@ msgstr ""
 
 msgid "gluon-config-mode:welcome"
 msgstr ""
-"<p>Ici, vous configurez votre nœud Freifunk pour DOMAINNAME.</p>"
+"<p>Ici, vous configurez votre nœud Freifunk.</p>"
 "<p>Vous êtes dans une autre région ? Cherchez votre communauté ici : "
 "<a href=\"https://freifunk.net/en/how-to-join/find-your-nearest-community/\" target=\"_blank\">Trouver votre communauté</a> (page en anglais). "
 "Nous pouvons bloquer un nœud sans adresse de contact valable.</p>"

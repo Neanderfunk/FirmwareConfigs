@@ -79,7 +79,8 @@ features {
 include('image-customization-common.lua')
 """
 # Texte nur fuer das Multi-Domain-Image (Domain-Auswahl im Config-Mode).
-# ENTWURF (18.11.2026), Wortlaut gehoert Content.
+# Wortlaut von Content freigegeben (20.12.2026); der HVB-Hinweis steht so im
+# Blogbeitrag zur Domainwahl, nicht mehr aendern.
 I18N_NUR_MULTI = {
     "de.po": [("gluon-config-mode:domain-select",
                "Wähle die Domain, zu der dein Knoten gehört. Meist ist das der Ort, "
@@ -197,18 +198,18 @@ DOMAIN_ZUSATZ = {
 }
 
 # Site-weite Werte, wo die Domaenen verschieden sind und Gluon nur die Site
-# erlaubt. ENTWURF (14.11.2026), Wortlaut fuer Nutzer gehoert Content.
+# erlaubt. site_name von Content freigegeben (20.12.2026).
 SITE_WEIT = {
     ("site_name",): "Freifunk im Neanderland",
 }
-# Platzhalter der i18n-Dateien im Multi-Domain-Image. ENTWURF (14.11.2026),
-# Wortlaut gehoert Content; ersetzt die domain-eigenen Texte.
+# Platzhalter der i18n-Dateien. Seit 20.12.2026 enthaelt die Begruessung
+# (gluon-config-mode:welcome) keine Platzhalter mehr, Wortlaut von Content
+# (freifunk-content vorschlaege/multidomain-texte-2025.1.md); die Liste
+# bleibt fuer kuenftige Platzhalter.
 I18N = {
-    "de.po": {"DOMAINNAME": "die unten gewählte Domain",
-              "DOMAINREGIONDE": "im Neanderland und in den Nachbar-Communities"},
-    "en.po": {"DOMAINNAME": "the domain selected below",
-              "DOMAINREGIONEN": "in the Neanderland and its neighbouring communities"},
-    "fr.po": {"DOMAINNAME": "le domaine choisi ci-dessous"},
+    "de.po": {},
+    "en.po": {},
+    "fr.po": {},
 }
 # im i18n ausserdem aus der default_domain: METANAME, METAWEBSITE, MAPWEBSITE
 
