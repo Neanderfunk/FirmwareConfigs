@@ -2,10 +2,9 @@
 """sites.nefall.sta und sites.nefall.bro aus den Stammdaten erzeugen.
 
 Auf v2025.1.x (Multi-Linie, bis 04.12.2026 v2025.1.x-next) gibt es keine
-Single-Domain-Vorlagen mehr (adorfer
-21.11.2026). Hier dient die Datei nur noch als Bibliothek fuer
-scripts/multidomain-aus-stammdaten.py; der Aufruf bricht ab. Die
-Single-Domain-Dateien pflegt der Branch v2025.1.x.
+Single-Domain-Vorlagen mehr (21.11.2026). Hier dient die Datei nur noch als
+Bibliothek fuer scripts/multidomain-aus-stammdaten.py; der Aufruf bricht ab.
+Die Single-Domain-Dateien liegen im Tag archiv/v2025.1.x-singledomain.
 
 Aufruf im Konfigurationsverzeichnis (dort, wo build.conf liegt):
 

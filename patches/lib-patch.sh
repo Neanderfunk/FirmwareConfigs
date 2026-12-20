@@ -7,9 +7,11 @@
 #
 #   . "$(dirname "${BASH_SOURCE[0]}")/../lib-patch.sh"
 #
-# Die Skripte liegen nach Gruppen in Unterverzeichnissen (devices/, kernel/,
-# status-page/ ...), jeweils zusammen mit ihren Patchdateien; diese Datei
-# liegt eine Ebene hoeher und wird von allen geteilt.
+# Die Skripte liegen nach Gruppen in Unterverzeichnissen (hier nur noch
+# build/, die uebrigen Gruppen liegen seit 27.09.2026 in den Patch-Repos),
+# jeweils zusammen mit ihren Patchdateien; diese Datei liegt eine Ebene hoeher
+# und wird von allen geteilt. Die Beispiele in den Kommentaren nennen zum Teil
+# Patches, die heute in den Patch-Repos liegen.
 #
 # Zweck ist die Fehlererkennung. Frueher liefen alle Patch-Skripte nach dem
 # Muster "wenn der Rueckwaerts-Trockenlauf fehlschlaegt, patche vorwaerts" und

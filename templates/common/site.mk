@@ -1,10 +1,4 @@
-# site.mk Neanderfunk for gluon v2023.2.x
-
-# GLUON_OUTPUTDIR := ${GLUON_SITEDIR}/output
-# ifdef GLUON_DEVICES
-# GLUON_OUTPUTDIR := $(GLUON_SITEDIR)/devices
-# endif
-# GLUON_PACKAGEDIR := $(GLUON_OUTPUTDIR)/packages/modules
+# site.mk Neanderfunk fuer Gluon v2025.1.x
 
 DEFAULT_GLUON_RELEASE := SBRANCH
 GLUON_RELEASE ?= $(DEFAULT_GLUON_RELEASE)

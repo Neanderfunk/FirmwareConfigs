@@ -183,9 +183,7 @@ fi
 for repo in $PATCHREPOS; do check_patchrepo "$repo"; done
 for repo in $PATCHREPOS; do apply_patchrepo "$repo"; done
 
-# network/interface-role-migration21 entfaellt unter 2025.1: Gluon hat die
-# 2021-Migration selbst entfernt; ein 2021er Knoten geht ueber 2023.2.
-run_patch build/patch-gluon-makefiles.sh     "Gluon-Makefile und Paketliste"
+run_patch build/patch-gluon-makefiles.sh     "Gluon-Makefile, Build-Ausgabe und Initramfs"
 
 # --- USB-Geraeteliste ---------------------------------------------------
 #
@@ -248,30 +246,8 @@ usb_list_refresh ()
 }
 usb_list_refresh
 
-# Seit 27.09.2026 in eigenen Repos (Pin-Datei patchrepos): Geraete, Targets,
-# Geraete-Korrekturen, Kernel und primaere MACs in
-# Neanderfunk/gluon-patches-hardware; lowmem, allgemeine Fehlerbehebungen,
-# Config-Mode-Wizard, Outdoor-Schalter und die Paketpatches fuer Airtime und
-# ffac in Neanderfunk/gluon-patches-fixes; Statusseite und Setup-Mode-Netz,
-# die an Neanderfunk-Paketen haengen, in Neanderfunk/gluon-patches-packages
-# (gepflegt von der Paketverwaltung).
-
-# Entfernt am 11.09.2026, weil sie nicht mehr aufgerufen wurden (die
-# Geschichte steht in git):
-#
-# add-mt7915e-try.sh                   mt76-Korrekturen fuer MT7603/MT7612;
-#                                      patches/mt7915e-try.patch war nie im Repo
-# airtime-logsilience.sh               hielt den Airtime-Monitor aus dem Log,
-#   + 999-silence-missing-rate.patch   Gluon bringt das inzwischen selbst mit
-# ignore-preservechannels-for-outdoormode.sh (+ .patch.old)
-#                                      Vorgaenger von outdoor-schalter.sh
-#                                      (2020-2022, baute dazu 200-wireless um)
-# tunneldiggergit.sh/.patch            git:// -> https:// fuer tunneldigger,
-#                                      das Makefile im Feed hat laengst https
-# targets-ipq40xx-mirotik.patch        Dublette mit Tippfehler zu -mikrotik
-#
-# git am ../patches/0001-*             frueher: durchnummerierte Patches
-#                                      automatisch anwenden
+# Was frueher hier stand (Geraete, Kernel, lowmem, Statusseite usw.), liegt
+# seit 27.09.2026 in den Patch-Repos, siehe patches/README.md.
 
 echo
 echo "Phase post-update abgeschlossen, alle Patches angewendet."
