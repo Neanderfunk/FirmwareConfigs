@@ -22,9 +22,9 @@ gluon-site ueber PKG_CONFIG_DEPENDS) baut es ohnehin neu.
 --- Full builds will output the "packages" directory, so clean up first
 -if (env.GLUON_DEVICES or '') == '' then
 +-- Full builds will output the "packages" directory, so clean up first.
-+-- NF_KEEP_TARGET_PACKAGES=1: a further site of the same target in the same
-+-- run; its packages are identical, deleting them only forces OpenWrt to
-+-- repackage every kmod and other nonshared package.
++-- NF_KEEP_TARGET_PACKAGES=1: eine weitere Site desselben Targets im selben
++-- Lauf; ihre Pakete sind gleich, Loeschen zwingt OpenWrt nur, alle kmods und
++-- uebrigen nonshared-Pakete neu zu packen.
 +if (env.GLUON_DEVICES or '') == '' and (env.NF_KEEP_TARGET_PACKAGES or '') ~= '1' then
  	lib.exec {'rm', '-rf', 'openwrt/bin/targets/'..bindir..'/packages'}
  end

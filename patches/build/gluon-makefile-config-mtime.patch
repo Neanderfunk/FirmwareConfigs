@@ -22,11 +22,11 @@ die mtime.
 +	[ ! -f openwrt/.config ] || cp -p openwrt/.config openwrt/.config.gluon-prev
  	$(GLUON_ENV) $(LUA) scripts/target_config.lua > openwrt/.config
  	$(OPENWRTMAKE) defconfig
-+	# Unchanged content keeps its old mtime: the kernel configure stamp depends
-+	# on the mtime of openwrt/.config (include/kernel-build.mk), so a rewrite
-+	# with identical content relinks the kernel and repackages every kmod.
-+	# The site path and site version differ between sites of the same target;
-+	# only gluon-site uses them, and it tracks them via PKG_CONFIG_DEPENDS.
++	# Gleicher Inhalt behaelt die alte mtime: der Configure-Stamp des Kernels
++	# haengt an der mtime von openwrt/.config (include/kernel-build.mk), ein
++	# Neuschreiben mit gleichem Inhalt linkt den Kernel neu und packt alle kmods.
++	# Site-Pfad und Site-Version unterscheiden sich je Site desselben Targets;
++	# nur gluon-site nutzt sie und verfolgt sie ueber PKG_CONFIG_DEPENDS.
 +	if [ -f openwrt/.config.gluon-prev ] &&
 +		grep -Ev '^CONFIG_GLUON_SITE(DIR|_VERSION)=' openwrt/.config.gluon-prev > openwrt/.config.gluon-cmp &&
 +		grep -Ev '^CONFIG_GLUON_SITE(DIR|_VERSION)=' openwrt/.config | cmp -s - openwrt/.config.gluon-cmp; then
