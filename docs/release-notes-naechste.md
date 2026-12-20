@@ -7,3 +7,7 @@ Stichpunkte seit `24112325sackgasse`. Wird beim Release in
   noch eine Info im Log, kein Fehler.
 - Watchdog des Hotfix-Pakets: wer ihn zur Laufzeit abschaltet, bekommt keinen
   Reboot mehr.
+- Autoupdater: bricht feindliche Antworten eines Mirrors sofort ab (überlange
+  Zeile, mehr als 1 MiB, mehr als 64 Signaturen) statt bis zum Timeout zu
+  warten, und meldet eine Antwort ohne Manifest als solche. Schützt Geräte
+  mit 32 MB RAM vor Speichermangel durch eine endlose Antwort.
