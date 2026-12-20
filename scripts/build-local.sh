@@ -81,6 +81,22 @@ if [ "${IN_CONTAINER:-}" != 1 ]; then
   # docker-Client erbt sie.
   exec 9>"$ROOT/build.lock"
   flock -n 9 || { echo "In $ROOT laeuft schon ein Bau (build.lock): dessen Ende abwarten oder einen zweiten Baum klonen" >&2; exit 1; }
+  # Optionale lokale Patch-Repos (patchrepos.local, nicht in Git, gleiche Form
+  # wie patchrepos): hier draussen holen, im Container gibt es keinen
+  # SSH-Zugang. Drinnen wird nur noch der ausgecheckte Stand geprueft.
+  if [ "$1" != --nur-site ] && [ -f "$ROOT/patchrepos.local" ]; then
+    (
+      PATCHREPOS=""
+      . "$ROOT/patchrepos.local"
+      for r in $PATCHREPOS; do
+        R=${r^^}; repo_var="PATCHREPO_${R}_REPO"; commit_var="PATCHREPO_${R}_COMMIT"
+        d="$ROOT/patch-repos/$r"
+        [ -d "$d/.git" ] || git clone -q "${!repo_var}" "$d"
+        git -C "$d" fetch -q origin
+        git -C "$d" checkout -q -f "${!commit_var}"
+      done
+    ) || { echo "patchrepos.local: Patch-Repo holen fehlgeschlagen" >&2; exit 1; }
+  fi
   rc=0
   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e IN_CONTAINER=1 \
     -e SBRANCH="$SBRANCH" -e RELBRANCH="$RELBRANCH" \
@@ -138,6 +154,17 @@ for r in $PATCHREPOS; do
   git -C "$d" fetch -q origin
   git -C "$d" checkout -q -f "${!commit_var}"
 done
+# Lokale Patch-Repos (patchrepos.local): draussen geholt, hier nur pruefen.
+if [ -f "$ROOT/patchrepos.local" ]; then
+  LOKAL="$(PATCHREPOS=""; . "$ROOT/patchrepos.local"; echo $PATCHREPOS)"
+  . "$ROOT/patchrepos.local"
+  for r in $LOKAL; do
+    R=${r^^}; commit_var="PATCHREPO_${R}_COMMIT"
+    d="$ROOT/patch-repos/$r"
+    [ "$(git -C "$d" rev-parse HEAD 2>/dev/null)" = "${!commit_var}" ] \
+      || { echo "patchrepos.local: $r steht nicht auf ${!commit_var}" >&2; exit 1; }
+  done
+fi
 fi
 
 # Nur ssh-rsa- und ssh-ed25519-Zeilen durchlassen. dropbear der Sackgasse ist

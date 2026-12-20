@@ -15,3 +15,4 @@ prepared
 *.lock
 patch-repos/
 local-hooks/
+patchrepos.local
