@@ -10,9 +10,9 @@ die auch anderen nützen, liegen in eigenen Repos, siehe `patches/README.md`.
 Bis September 2026 hieß dieses Repository `Neanderfunk/firmware`. Alte Links und
 Git-Remotes leitet GitHub auf `Neanderfunk/FirmwareConfigs` weiter.
 
-In English: a measurement report on build times and the parallel build mode
-(golden tree, rootless overlayfs workers), with raw data, is in
-[ParallelBuildsystem, `docs/parallel-builds/`](https://github.com/Neanderfunk/ParallelBuildsystem/tree/main/docs/parallel-builds).
+Ein Messbericht zu Build-Zeiten und zum Parallelbetrieb (golden tree,
+rootless overlayfs Worker) samt Rohdaten liegt im
+[ParallelBuildsystem unter `docs/parallel-builds/`](https://github.com/Neanderfunk/ParallelBuildsystem/tree/main/docs/parallel-builds).
 
 ## Bauen
 
@@ -77,16 +77,28 @@ Laufdaten in `buildinfo/`.
 Sites-Dateien: **Zeilenumbrüche im UNIX-Format**, jede Zeile mit `LF`
 abgeschlossen.
 
-## Branches
-experimental und stable 
+## Branches und Varianten
 
-- **experimental** der Kanal `experimental` und **stable* ist Kanal `stable`
+Gebaut wird je Lauf ein Autoupdater-Branch, als Zeile in der Sites-Datei:
 
-- es gibt noch den zusätzlichen _Bau-Stand_ **key** (z.B. **stable/stablekey**) in der "bypassconfigmode" und mehrere ssh-keys der Admins gesetzt sind. Diese Firmware wird auschließlich für Administratoren gebaut und ist ohne Rücksprache nicht zu verwenden!
+- **broken**: Testversionen (`sites.nefall.multi.bro`), Version endet auf `bro`.
+- **stable**: das Release für alle Knoten (`sites.nefall.multi`), Version
+  endet auf `sta`.
+
+Jeder Branch kommt in zwei Varianten:
+
+- **ffnef-multi**: die normale Firmware, ohne SSH-Schlüssel, mit Config-Mode.
+- **ffnef-multi-key**: mit den SSH-Schlüsseln der Admins
+  (`buildkeys/multidomain.sshkeys`), ohne Config-Mode (`SETUP_SKIP`). Nur für
+  Administratoren, nicht ohne Rücksprache verwenden.
 
 ## Signaturen
-Der Buildbot unterschreibt die Firmware mit einem private-key, der öffentlich ist. Dieses ist nur eine Absicherung des Downoad-Transportweges, keine für Firmware-Integrität. 
-Auf den Releasechannels "experimental" ist die Minimum-Valid-Signatures auf 2 gesetzt (d.h. mindestens eine "reale" Maintainer-Signature), für "stable" steht sie auf 3, d.h. 2 trusted Signaturen notwendig.
+
+Der Buildbot signiert die Firmware mit einem Schlüssel, der öffentlich ist
+(`buildkeys/untrustworthy-buildbot-signkey.*`). Das sichert nur den
+Download-Weg ab, nicht die Integrität der Firmware. broken verlangt eine
+Signatur, stable vier (`good_signatures` in `templates/common/site.conf`),
+also drei Signaturen von Maintainern neben der des Buildbots.
 
 ## Development
 
