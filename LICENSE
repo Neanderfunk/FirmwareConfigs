@@ -54,7 +54,7 @@ verwendbar, ohne Bedingungen.
 
 Konfiguration (*.conf, sites.*, templates/ ausser Punkt 2), Skripte
 (patches/**/*.sh, patches/lib-patch.sh, templates/common/prepare.sh,
-linereplace.sh) und alle uebrigen Dateien:
+scripts/) und alle uebrigen Dateien:
 
 BSD 3-Clause License
 

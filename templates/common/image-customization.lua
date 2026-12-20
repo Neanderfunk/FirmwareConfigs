@@ -483,8 +483,8 @@ end
 -- EdgeRouter X/X-SFP (1.1 -> 2.0) stehen hier nicht mehr: gluon-patches-hardware
 -- devices/erx-ka-imagename (eb136fa) benennt sie in ubiquiti-edgerouter-x-ka bzw.
 -- -x-sfp-ka um. Nicht migrierte ERX finden damit keine Manifestzeile, migrierte
--- (melden -ka) bekommen normale Updates (ERX-Migration, router-werkstatt
--- docs/erx-migration-howto.md).
+-- (melden -ka) bekommen normale Updates. Die ERX-Migration ist seit 06.11.2026
+-- abgeschlossen, kein bekannter ERX steht mehr auf 2023.2.
 -- Xiaomi Redmi AX6S/AX3200 (1.0 -> 2.0): neues Flash-Layout, Neuinstallation
 -- ueber factory.bin; steht in Gluons Release Notes 2025.1 neben dem ERX.
 -- Linksys E8450 UBI (1.0 -> 2.0).
