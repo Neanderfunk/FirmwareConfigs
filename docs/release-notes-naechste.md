@@ -11,3 +11,5 @@ Stichpunkte seit `24112325sackgasse`. Wird beim Release in
   Zeile, mehr als 1 MiB, mehr als 64 Signaturen) statt bis zum Timeout zu
   warten, und meldet eine Antwort ohne Manifest als solche. Schützt Geräte
   mit 32 MB RAM vor Speichermangel durch eine endlose Antwort.
+- DNS (dnsmasq): sieben Sicherheitsfixe aus dem Dezember 2026, soweit es
+  die Fehler in der alten dnsmasq-Version der Sackgasse gibt.
