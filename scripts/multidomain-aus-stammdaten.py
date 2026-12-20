@@ -147,7 +147,7 @@ NUR_DOMAIN = [
     ("wifi24", "ap", "ssid"), ("wifi24", "ap", "owe_ssid"), ("wifi24", "mesh", "id"),
     ("wifi5", "ap", "ssid"), ("wifi5", "ap", "owe_ssid"), ("wifi5", "mesh", "id"),
     ("ddhcpd",), ("neanderfunk_hostname_prefix",), ("neanderfunk_legacy",),
-    # nodeplacer.mirrors seit Feed b32a1b4 nur in der Domain (D-044): jede
+    # nodeplacer.mirrors seit Feed b32a1b4 nur in der Domain: jede
     # Domain traegt ihre ganze Liste, mit eigener ULA (adorfer 18.11.2026)
     ("nodeplacer", "mirrors"),
     ("neanderfunk_map",),
@@ -164,19 +164,17 @@ NUR_SITE = [
     ("config_mode", "remote_login"), ("interfaces", "*", "default_roles"),
     ("mesh_vpn", "enabled"), ("mesh_vpn", "bandwidth_limit"),
     ("mesh_vpn", "fastd", "configurable"), ("mesh_vpn", "fastd", "syslog_level"),
-    # nodeplacer.pubkeys/good_signatures seit Feed 42d3a5a (D-045) in Site
+    # nodeplacer.pubkeys/good_signatures seit Feed 42d3a5a in Site
     # oder Domain erlaubt, daher in keiner der beiden Listen
     ("nodeplacer", "disable"), ("nodeplacer", "config_mode"),
     ("roles",), ("setup_mode",), ("wifi_blackout",),
 ]
 
-# Site-weite Werte, wo die Domaenen verschieden sind und Gluon nur die Site
-# erlaubt. ENTWURF (14.11.2026), Wortlaut fuer Nutzer gehoert Content.
 # Zusaetzliche Domain-Schluessel, die nur die Multi-Firmware kennt.
 # neanderfunk-domainhelper (Feed 26b0d0d, vormals neanderfunk-hvblocator):
 # Ortung (locator) nur in der Halteverbot-Domain; check_site laesst den
 # Schluessel nur in der Domain zu (adorfer 20.11.2026).
-# nodeplacer in 25_hvb (Konzept HVB-Ortung 4.5, Feed 42d3a5a/D-045): nur der
+# nodeplacer in 25_hvb (Feed 42d3a5a): nur der
 # HVB-Schluessel des Mapservers, Manifest nur vom Mapserver; ersetzt den
 # ganzen nodeplacer-Block der Domain (auch die Mirrors). Die Schwelle aus
 # der Domain ist eine Obergrenze (adorfer 20.11.2026).
@@ -198,6 +196,8 @@ DOMAIN_ZUSATZ = {
     },
 }
 
+# Site-weite Werte, wo die Domaenen verschieden sind und Gluon nur die Site
+# erlaubt. ENTWURF (14.11.2026), Wortlaut fuer Nutzer gehoert Content.
 SITE_WEIT = {
     ("site_name",): "Freifunk im Neanderland",
 }

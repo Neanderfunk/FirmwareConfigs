@@ -1,4 +1,4 @@
--- images-customization.lua for Freifunk im Neanderland - gluon 2025.1.x
+-- image-customization.lua fuer Freifunk im Neanderland, Gluon v2025.1.x
 
 features {
     'autoupdater',
@@ -41,9 +41,10 @@ packages {
     'gluon-ebtables-filter-ra-dhcp',      -- gluon
     'respondd-module-airtime',            -- gluon-packages
     'iwinfo',                             -- openwrt
-    -- Bewusst kein haveged mehr: Entropie liefert unter OpenWrt 23.05 urngd,
-    -- und der Kernel 5.15 initialisiert seinen CRNG auch ohne Hilfe. haveged
-    -- kostete ~1,6 MB RSS (WDR3600), auf 64-MB-Geraeten zu viel.
+    -- Bewusst kein haveged mehr: Entropie liefert urngd (seit OpenWrt 23.05),
+    -- und der Kernel (seit 5.15, heute 6.6) initialisiert seinen CRNG auch
+    -- ohne Hilfe. haveged kostete ~1,6 MB RSS (WDR3600), auf 64-MB-Geraeten
+    -- zu viel.
     'socat',                              -- openwrt-packages
     'wireless-tools', 			  -- openwrt-packages
     'kmod-sched',                         -- openwrt, fuer socat
@@ -86,7 +87,7 @@ packages {
 -- einer Domain bleibt der Filter lange sticky, die Knoten bekommen keinen
 -- Kontakt zum neuen Supernode.
 
--- "all devices" section finished
+-- Ende des Abschnitts fuer alle Geraete
 
 -- Die Karte (karte.neanderfunk.de) liest lowmem_dualradio, lowmem_singleradio,
 -- lowflash und usb_wenig_flash (usb-geraete.lua) per Name aus dem Zweig
@@ -95,14 +96,13 @@ packages {
 
 -- 64 MB RAM und zwei Radios: RAM-Druck bis zum OOM. Auf dem Archer C25 v1
 -- (ath9k + ath10k) bleiben fuer den Datei-Cache rund 3 MB, jeder Cron-Job
--- laedt Lua dann vom Flash (Paketfeed-Session, 12.09.2026). Gluon fuehrt die
+-- laedt Lua dann vom Flash (eigene Messung, 12.09.2026). Gluon fuehrt die
 -- meisten davon deshalb als broken ("64M ath9k + ath10k", "OOM with 5GHz").
 -- Liste aus Gluons Device-Definitionen und der OpenWrt Table of Hardware
 -- (RAM, Baender): alle Geraete unserer Targets mit 64 MB und 2 Radios.
 -- Archer C60 v1, D50 v1 und WNDR3700 v1/v2 sind bei Gluon nicht 'tiny' und
 -- bekaemen sonst tls, wpa3, sqm und usteer.
--- Ausfuehrlich: router-werkstatt docs/ramdruck-64mb.md, oeffentlich
--- freifunk-docs lowmem-dualband-64mb-2023.2.md.
+-- Ausfuehrlich: freifunk-docs lowmem-dualband-64mb-2023.2.md.
 local lowmem_dualradio = device({
     'avm-fritz-wlan-repeater-1750e',   -- ath9k + ath10k
     'tp-link-archer-c2-v3',            -- ath9k + ath10k
@@ -152,8 +152,8 @@ local lowmem_dualradio = device({
 -- Geraete mit 64 MB RAM und nur einem Funkteil. Sie thrashen nicht wie die
 -- Dualband-Geraete (77-81 % Speicher, load unter 0,1), sind aber dieselbe
 -- Speicherklasse: 134 im Feld, vor allem die 1043-Familie und die CPE210.
--- Quelle der Liste: werkzeug-Erhebung geraete-ram.tsv (RAM je Geraet aus den
--- Gluon-Targets und dem OpenWrt-ToH), am 11.12.2026 ergaenzt aus der
+-- Quelle der Liste: eigene Erhebung (RAM je Geraet aus den Gluon-Targets und
+-- dem OpenWrt-ToH), am 11.12.2026 ergaenzt aus der
 -- Geraetedatenbank (ram_mb, wlan_chips; adorfer: alle 64-MB-Geraete
 -- einschraenken). Beide Listen decken damit alle gebauten Geraete mit 64 MB
 -- ab, die in der Datenbank stehen; neue Geraete mit 64 MB hier nachtragen.
@@ -338,15 +338,15 @@ pkgs_usb_storage = {
     'kmod-fs-ntfs',
     'kmod-fs-vfat',
     'kmod-usb-storage',
-    'kmod-usb-storage-extras',-- Card Readers
+    'kmod-usb-storage-extras',-- Kartenleser
     'kmod-usb-storage-uas', -- USB Attached SCSI (UAS/UASP)
     'kmod-nls-base',
-    'kmod-nls-cp1250',      -- NLS Codepage 1250 (Eastern Europe)
-    'kmod-nls-cp437',       -- NLS Codepage 437 (United States, Canada)
-    'kmod-nls-cp850',       -- NLS Codepage 850 (Europe)
-    'kmod-nls-cp852',       -- NLS Codepage 852 (Europe)
+    'kmod-nls-cp1250',      -- NLS Codepage 1250 (Osteuropa)
+    'kmod-nls-cp437',       -- NLS Codepage 437 (USA, Kanada)
+    'kmod-nls-cp850',       -- NLS Codepage 850 (Westeuropa)
+    'kmod-nls-cp852',       -- NLS Codepage 852 (Mitteleuropa)
     'kmod-nls-iso8859-1',   -- NLS ISO 8859-1 (Latin 1)
-    'kmod-nls-iso8859-13',  -- NLS ISO 8859-13 (Latin 7; Baltic)
+    'kmod-nls-iso8859-13',  -- NLS ISO 8859-13 (Latin 7, Baltikum)
     'kmod-nls-iso8859-15',  -- NLS ISO 8859-15 (Latin 9)
     'kmod-nls-iso8859-2',   -- NLS ISO 8859-2 (Latin 2)
     'kmod-nls-utf8',        -- NLS UTF-8
@@ -402,11 +402,6 @@ include_usb = target('x86') or target('armsr') or target('bcm27xx')
     or target('kirkwood')
     or (usb_port and not usb_wenig_flash and not lowflash and not lowmem_64m)
 
--- rtl838x has no USB support as of Gluon v2023.2
-if target('realtek', 'rtl838x') then
-    include_usb = false
-end
-
 if include_usb then
     packages(pkgs_usb)
     packages(pkgs_usb_net)
@@ -433,8 +428,8 @@ if device({
     packages {'ethtool'}                 -- openwrt
 end
 
--- device has no reset button and requires a special package to go into setup mode
--- https://github.com/freifunk-gluon/community-packages/tree/master/ffda-network-setup-mode
+-- Geraet ohne Reset-Taster, kommt nur mit einem eigenen Paket in den Setup-Mode
+-- https://github.com/freifunk-gluon/community-packages/tree/main/ffda-network-setup-mode
 if device({
     'zyxel-nwa55axe',
 }) then
@@ -443,7 +438,7 @@ if device({
 end
 
 if target('x86', '64') then
-    -- add guest agent for qemu and vmware
+    -- Guest Agent fuer QEMU und VMware
     packages {
         'qemu-ga',
         'open-vm-tools',                 -- openwrt-packages
@@ -466,9 +461,9 @@ end
 -- neanderfunk-mt7915-backlog entfernt. Gluons Patch 0012 (PLE-Queues leeren)
 -- ist dabei NICHT im Image: gluon-patches-hardware kernel/mt7915-ps-aql
 -- (adb6e53, ab a50d4b3) ersetzt ihn durch die Power-Save/AQL-Patches aus Gluon
--- main (#3673); ihre Wirkung im Feld ist noch nicht ausgewertet (U1).
--- neanderfunk-hotfix wifi_firmware bleibt. Grundlage
--- docs/mt7915-analyse.md, Neubewertung im Feed
+-- main (#3673); ihre Wirkung im Feld ist noch nicht ausgewertet.
+-- neanderfunk-hotfix wifi_firmware bleibt. Vorgeschichte (Stand OpenWrt 23.05)
+-- in docs/mt7915-analyse.md, Neubewertung im Feed
 -- docs/gluon-2025.1-kompatibilitaet.md (50b249a).
 
 -- Images ja, Manifest nein (adorfer 27.09.2026): Geraete, deren Compat-Level
