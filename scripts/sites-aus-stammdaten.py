@@ -62,9 +62,9 @@ def konf_lesen(pfad):
             ausnahmen.append((teile[1].zfill(2), teile[2], teile[3], teile[4]))
         else:
             konf[teile[0]] = teile[1:]
-    for k in ("STAMMDATEN_URL", "STAMMDATEN_COMMIT", "GLUONBRANCH",
-              "REIHENFOLGE_STA", "VARIANTEN_STA",
-              "REIHENFOLGE_BRO", "VARIANTEN_BRO"):
+    # REIHENFOLGE_* und VARIANTEN_* brauchte nur der Single-Domain-Bau; die
+    # Multidomain-Vorlage liest STAMMDATEN_* und GLUONBRANCH.
+    for k in ("STAMMDATEN_URL", "STAMMDATEN_COMMIT", "GLUONBRANCH"):
         if not konf.get(k):
             fehler(f"{pfad}: {k} fehlt")
     return konf, ausnahmen
