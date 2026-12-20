@@ -4,8 +4,9 @@
 #
 # Sackgasse 2021.1: Zweige v2021.1.x.
 #
-# HINWEIS: Wirksam erst, wenn prepare.sh dieses Zweigs die Patch-Repos
-# anwendet (Umbau auf den Aufbau von v2025.1.x, docs/ueberarbeitung-2026.md).
+# Gelesen von scripts/build-local.sh, das die Repos nach patch-repos/<name>
+# holt und deren apply.sh in pre-update und post-update aufruft. Gelesen wird
+# nur die Datei des ersten Templates; alle Templates sind Symlinks auf 05_mon.
 
 PATCHREPOS="hardware fixes packages"
 
