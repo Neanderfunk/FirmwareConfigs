@@ -1,6 +1,12 @@
 # Targets und Geräte beim Umstieg 2023.2.x → 2025.1.x
 
-Bestandsaufnahme, Stand 2026-09-05. **Nur Analyse, nichts umgesetzt.**
+> **Historisch, Stand der Vorbereitung im September/Oktober 2026.** Der Umstieg
+> ist durch, gebaut wird nur noch die Multidomain-Firmware auf 2025.1. Gueltig sind heute `targets.conf`,
+> `templates/common/image-customization.lua` und die Patch-Repos. Aussagen wie
+> "nur Analyse", "offen" oder "Einzeldomain-Betrieb" unten beschreiben den
+> damaligen Stand.
+
+Bestandsaufnahme, Stand 2026-09-05, spaeter um umgesetzte Punkte ergaenzt.
 
 > **Lies zuerst Kapitel 0.** Der maßgebliche Vergleich sind die Modellnamen im
 > Autoupdater-Manifest, nicht die Target- oder Boardnamen. Ändert sich der Name,
@@ -614,7 +620,7 @@ Babel-Routingprotokoll.
 
 Unsere ERX-Arbeit ist damit nicht Eigenbau, sondern der vorgesehene Weg — mit
 demselben Skript, das auch Freifunk Lippe und 4830.org verwenden. Einzelheiten
-in den Werkstattnotizen.
+in unseren internen Notizen.
 
 ### 5.3 Neues, das wir uns ansehen sollten
 

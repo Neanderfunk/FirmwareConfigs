@@ -1,5 +1,11 @@
 # mt7915 / filogic: Stand der Ermittlungen und was wir tun sollten
 
+> **Historisch, Stand OpenWrt 23.05 (Gluon 2023.2).** Die Kurzfassung und die
+> To-dos unten sind erledigt (7cffe3e). Unter 2025.1 gilt, was in
+> `templates/common/image-customization.lua` beim Abschnitt mt7915 steht: die
+> Power-Save/AQL-Patches aus gluon-patches-hardware `kernel/mt7915-ps-aql`.
+> Offen ist nur noch, deren Wirkung im Feld auszuwerten.
+
 Untersuchung, Stand 2026-09-07. Die Kapitel 1 bis 6 waren reine Analyse; was
 daraus umgesetzt wurde, steht in Kapitel 4 jeweils dabei. **Kapitel 7 kam
 danach dazu** und haelt die Feldmessung an den Testknoten fest.
@@ -192,7 +198,7 @@ Kontraproduktiv ist keines von beidem. Sinnvoll wäre nur, sie nach 4.2 noch
 einmal gegen die Logs zu halten: greift der Backlog-Watchdog mit gedeckelten
 Puffern seltener, war der Deckel die bessere Behandlung.
 
-Eine Frage an die Paketfeed-Seite: `backlog.sh` nimmt aus
+Eine Frage an die Pflege des Paketfeeds: `backlog.sh` nimmt aus
 `iw phy <phy> get txq` das zweite Feld der `Backlog`-Zeile und vergleicht es mit
 50. Ob das Bytes oder Pakete sind, entscheidet, ob die Schwelle sinnvoll liegt —
 das wäre einmal an einem Knoten zu bestätigen.
@@ -207,7 +213,7 @@ das wäre einmal an einem Knoten zu bestätigen.
    dazu Gluons eigener Patch 0012 (PLE-Queues leeren). **Der PS-Strang aus 2.1
    ist darin nicht enthalten**, er ist jünger als dieser mt76-Stand
    (`9a46d8d2`/`9e613fb0` vom 2026-05-07, `f8b59ca3` vom 2026-06-23).
-   Korrigiert am 27.09.2026 nach der Neubewertung der Paketverwaltung; vorher
+   Korrigiert am 27.09.2026 nach der Neubewertung im Paketfeed; vorher
    stand hier, der Strang komme mit 2025.1.
 
 ## 6. Quellen
