@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-# Lokaler Bau der Sackgasse (Gluon 2021.1 / OpenWrt 19.07) im Docker-Container.
-# Uebergangsloesung, bis das ParallelBuildsystem 2021.1 kann
-# (docs/ueberarbeitung-2026.md).
+# Bau der Sackgasse (Gluon 2021.1 / OpenWrt 19.07) im Docker-Container
+# (Anleitung: docs/bauen.md). Das ParallelBuildsystem baut 2021.1 nicht; sein
+# scripts/bau ruft fuer die Sackgasse dieses Skript auf.
 #
 #   scripts/build-local.sh <template> [target ...]   (ohne Target: targets.conf)
 #   scripts/build-local.sh --alle [target ...]        alle aktiven Zeilen aus
@@ -23,7 +23,7 @@
 #   SBRANCH        Release-Name (Vorgabe: 24<MMDDHH>bro, Jahr "verschoben", damit
 #                  kein Feldknoten es als neuer ansieht als 24111216sackgasse).
 #                  Umgekehrt flasht der Autoupdater einen Testknoten mit Branch
-#                  sackgasse auf 24111216sackgasse zurueck (am 3e7c 04.10.2026
+#                  sackgasse auf 24111216sackgasse zurueck (an einem Testknoten 04.10.2026
 #                  passiert): am Testknoten nach dem Flash den Autoupdater
 #                  abschalten. Ein Release fuers Feld braucht einen Namen, der
 #                  ueber 24111216sackgasse sortiert (echtes Jahr, 26...).
