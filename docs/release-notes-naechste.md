@@ -20,3 +20,7 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 - domainhelper/offlinescan: Eingabeformate von Nachbarn und Scans strenger.
 - Config-Mode: Begrüßung ohne "Nachbar-Communities", die Firmware ist für
   die Orte in der Auswahl darunter (Wortlaut Content).
+- Autoupdater: bricht feindliche Antworten eines Mirrors sofort ab (überlange
+  Zeile, mehr als 1 MiB, mehr als 64 Signaturen) statt bis zum Timeout zu
+  warten, und meldet eine Antwort ohne Manifest als solche. Gleiche Prüfung,
+  wie sie der Nodeplacer seit Monaten nutzt.
