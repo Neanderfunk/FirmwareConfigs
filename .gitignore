@@ -1,5 +1,6 @@
 DEADJOE
 build.local.conf
+patchrepos.local
 # Hostspezifische Auswahlen (etwa domains-turnaround.local.conf), zaehlen so
 # nicht als Aenderung in build-info.txt
 *.local.conf

@@ -90,6 +90,14 @@ PATCHREPO_ROOT="$(cd "$GLUON_DIR/.." && pwd)/patch-repos"
 PATCHREPOS=""
 # shellcheck source=/dev/null
 . "$PIN_FILE"
+# Optionale lokale Patch-Repos des Build-Hosts (patchrepos.local, nicht in
+# Git), von build.sh als PATCHREPOS_LOCAL_FILE uebergeben. Gleiche Form wie
+# die Pin-Datei, ergaenzt PATCHREPOS.
+if [ -n "${PATCHREPOS_LOCAL_FILE:-}" ]; then
+  [ -f "$PATCHREPOS_LOCAL_FILE" ] || abort "PATCHREPOS_LOCAL_FILE $PATCHREPOS_LOCAL_FILE fehlt."
+  # shellcheck source=/dev/null
+  . "$PATCHREPOS_LOCAL_FILE"
+fi
 
 # patchrepo_pin <name> <REPO|BRANCH|COMMIT>
 patchrepo_pin ()
