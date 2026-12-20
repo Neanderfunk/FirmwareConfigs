@@ -28,8 +28,8 @@ rootless overlayfs Worker) samt Rohdaten liegt im
 - Dieser Zweig (`v2025.1.x`) pinnt Gluon in `build.conf` (`GLUON_COMMIT`).
   Für den Zweig `v2023.2.x` gilt: Host-Compiler bis GCC 13.
 - Parallelbetrieb (`WORKERS` > 1) braucht zusätzlich rootless overlayfs, siehe
-  `docs/build-sh.md` im ParallelBuildsystem, Kapitel 7.9. Fehlt es, baut
-  `build.sh` seriell und sagt das laut.
+  `docs/build-sh.md` im ParallelBuildsystem, Kapitel 7.9. Fehlt es, bricht
+  `build.sh` ab; seriell baut es dann nur mit `--force` oder `WORKERS=1`.
 - `build.sh` prüft das alles vorab und nennt fehlende Teile auf einmal.
 
 ### Einrichten
