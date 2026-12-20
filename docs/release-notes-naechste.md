@@ -4,9 +4,18 @@ Stichpunkte seit `26121002sta`, aus denen die Release Notes des nächsten
 Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 überführt und dann geleert.
 
-- WLAN (mt76): fünf Fixe für den Empfang fehlerhafter Rahmen, die in
-  OpenWrt 24.10 noch fehlen (mt7915/MT7981/MT7986, mt7615, mt7603,
-  mt76x02, Fragment-Pfad im Mesh). Keine CVE.
+- WLAN (mt76): neun Fixe, die in OpenWrt 24.10 noch fehlen. Fünf für den
+  Empfang fehlerhafter Rahmen (mt7915/MT7981/MT7986, mt7615, mt7603,
+  mt76x02, Fragment-Pfad im Mesh), dazu: ein Absturz beim Abmelden von
+  Clients auf mt7915/MT7981/MT7986 behoben; auf Geräten mit MT7663 (u.a.
+  Archer C50 v6, WR902AC v4) bleibt Broadcast- und Multicast-Verkehr nicht
+  mehr hängen; mt76x02 verliert im privaten WLAN nicht mehr den ersten
+  Rahmen nach dem Verbinden. Keine CVE.
+- DNS (dnsmasq): 36 Sicherheitsfixe, die in OpenWrt 24.10 fehlen, darunter
+  CVE-2026-149676 (CVSS 9.2). dnsmasq ist auf jedem Knoten der DNS-Cache
+  für die Clients.
+- Bandbreitenbegrenzung des Mesh-VPN: erreicht jetzt die eingestellte Rate.
+  Bisher bremste sie auf rund ein Viertel (Backport aus Gluon v2026.1).
 - WLAN-Mesh (mac80211): Kommt ein Nachbar mit anderer Kanalbreite oder
   HT-Einstellung wieder, erfahren ath10k, ath11k und mt7915 davon und
   wählen passende Datenraten (Backport eines offenen Patches von Florian
@@ -24,3 +33,5 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   Zeile, mehr als 1 MiB, mehr als 64 Signaturen) statt bis zum Timeout zu
   warten, und meldet eine Antwort ohne Manifest als solche. Gleiche Prüfung,
   wie sie der Nodeplacer seit Monaten nutzt.
+- Nodeplacer: ein Lebenszeichen ohne Manifest steht als Info statt als
+  Fehler im Log.
