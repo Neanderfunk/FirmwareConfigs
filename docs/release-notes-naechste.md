@@ -4,10 +4,12 @@ Stichpunkte seit `26121002sta`, aus denen die Release Notes des nächsten
 Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 überführt und dann geleert.
 
-- WLAN (mt76): neun Fixe, die in OpenWrt 24.10 noch fehlen. Fünf für den
+- WLAN (mt76): zehn Fixe, die in OpenWrt 24.10 noch fehlen. Fünf für den
   Empfang fehlerhafter Rahmen (mt7915/MT7981/MT7986, mt7615, mt7603,
   mt76x02, Fragment-Pfad im Mesh), dazu: ein Absturz beim Abmelden von
-  Clients auf mt7915/MT7981/MT7986 behoben; auf Geräten mit MT7663 (u.a.
+  Clients auf mt7915/MT7981/MT7986 behoben, ein weiterer (Client meldet
+  sich mitten in einem zusammengefassten Rahmen ab) auch auf mt7615/MT7663;
+  auf Geräten mit MT7663 (u.a.
   Archer C50 v6, WR902AC v4) bleibt Broadcast- und Multicast-Verkehr nicht
   mehr hängen; mt76x02 verliert im privaten WLAN nicht mehr den ersten
   Rahmen nach dem Verbinden. Keine CVE.
