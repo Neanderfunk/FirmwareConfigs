@@ -9,10 +9,9 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   mt76x02, Fragment-Pfad im Mesh), dazu: ein Absturz beim Abmelden von
   Clients auf mt7915/MT7981/MT7986 behoben, ein weiterer (Client meldet
   sich mitten in einem zusammengefassten Rahmen ab) auch auf mt7615/MT7663;
-  auf Geräten mit MT7663 (u.a.
-  Archer C50 v6, WR902AC v4) bleibt Broadcast- und Multicast-Verkehr nicht
-  mehr hängen; mt76x02 verliert im privaten WLAN nicht mehr den ersten
-  Rahmen nach dem Verbinden. Keine CVE.
+  auf Geräten mit MT7663 (u.a. Archer C50 v6, WR902AC v4) bleibt
+  Broadcast- und Multicast-Verkehr nicht mehr hängen; mt76x02 verliert im
+  privaten WLAN nicht mehr den ersten Rahmen nach dem Verbinden. Keine CVE.
 - DNS (dnsmasq): 36 Sicherheitsfixe, die in OpenWrt 24.10 fehlen, darunter
   CVE-2026-149676 (CVSS 9.2). dnsmasq ist auf jedem Knoten der DNS-Cache
   für die Clients.
