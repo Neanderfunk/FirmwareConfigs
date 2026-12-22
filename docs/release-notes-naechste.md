@@ -73,3 +73,6 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 - respondd: Der Cache für Abfragen greift wieder. Karte, Statusseite und
   Nachbarknoten lösen damit weniger Rechenarbeit auf dem Knoten aus.
   Änderungen an Name oder Standort erscheinen bis zu eine Minute später.
+- ddhcpd (IPv4-Adressen für Clients): startet nach `gluon-reload` wieder mit.
+  Bisher lief er danach ohne Verbindung zu den anderen Knoten weiter, bis zum
+  nächsten Neustart des Dienstes.
