@@ -481,7 +481,7 @@ end
 -- (melden -ka) bekommen normale Updates. Die ERX-Migration ist seit 06.11.2026
 -- abgeschlossen, kein bekannter ERX steht mehr auf 2023.2.
 -- Xiaomi Redmi AX6S/AX3200 (1.0 -> 2.0, neues Flash-Layout, Neuinstallation
--- ueber factory.bin) steht seit 22.12.2026 wieder im Manifest (adorfer): Wer
+-- ueber factory.bin) steht seit 22.12.2026 wieder im Manifest: Wer
 -- ihn jetzt in Betrieb nimmt, hat das neue Layout. Ein Knoten, der noch auf
 -- 2023.2 steht, laedt das Image stuendlich, sysupgrade lehnt es ab; er laeuft
 -- weiter wie bisher.
