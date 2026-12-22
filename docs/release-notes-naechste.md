@@ -70,3 +70,6 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   `channel mesh`: gehen auch auf Geräten mit nur einem Band. `portrole lan3
   wan` nimmt den Port aus der bisherigen Gruppe.
 - Statusseite: der Zwischenspeicher für Gateway-Namen ist begrenzt.
+- respondd: Der Cache für Abfragen greift wieder. Karte, Statusseite und
+  Nachbarknoten lösen damit weniger Rechenarbeit auf dem Knoten aus.
+  Änderungen an Name oder Standort erscheinen bis zu eine Minute später.
