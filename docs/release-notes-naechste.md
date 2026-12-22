@@ -53,10 +53,20 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 - Neu: Neustart, wenn `/tmp` zweimal hintereinander (alle 7 Minuten) zu
   mindestens 80 % voll ist, nicht während eines Updates. Abschaltbar über
   `hotfix.tmp_full`.
-- Domainhelper 0.17-3: Knoten pendeln nicht mehr zwischen zwei Domains, die am
+- Domainhelper 0.18: Knoten pendeln nicht mehr zwischen zwei Domains, die am
   selben Kabel hängen. Getrennt wird nur noch der betroffene Port statt der
-  ganzen Mesh-Bridge.
+  ganzen Mesh-Bridge, bei mehreren Domain-Brücken jede für sich.
 - Port-Rollen: Wer nur den ersten Port einer Gruppe ändert, lässt die Rollen
   der übrigen Ports unberührt.
 - Setup-Seite: Privates WLAN und Client-/Mesh-WLAN lassen sich in einem
   Speichervorgang ändern, ohne dass eine der Änderungen verloren geht.
+- Bricht ein Update nach dem Start von sysupgrade ab, laufen Netz und Dienste
+  von selbst wieder an. Bisher blieb der Knoten bis zum Neustart von Hand ohne
+  Netz.
+- Der Neustart durch Watchdog und Checks klappt auch, wenn der Speicher so
+  knapp ist, dass sich kein Prozess mehr starten lässt.
+- linkcheck: ein hängendes `iw` legt die Prüfung nicht mehr dauerhaft lahm.
+- `flash`: räumt bei Strg-C oder Verbindungsabbruch auf. `channel autofix` und
+  `channel mesh`: gehen auch auf Geräten mit nur einem Band. `portrole lan3
+  wan` nimmt den Port aus der bisherigen Gruppe.
+- Statusseite: der Zwischenspeicher für Gateway-Namen ist begrenzt.
