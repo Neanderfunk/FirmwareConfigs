@@ -45,3 +45,18 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   wie sie der Nodeplacer seit Monaten nutzt.
 - Nodeplacer: ein Lebenszeichen ohne Manifest steht als Info statt als
   Fehler im Log.
+- Client-WLAN per ap-timer oder WLAN-Taster abgeschaltet: führt nicht mehr
+  nach rund 15 Minuten zu einem Neustart. Der ap-timer schaltet erst, wenn die
+  Uhr per ntp gestellt ist.
+- Wöchentlicher Neustart: kein unnötiger Neustart mehr, wenn ntp erst während
+  der Wartezeit kommt.
+- Neu: Neustart, wenn `/tmp` zweimal hintereinander (alle 7 Minuten) zu
+  mindestens 80 % voll ist, nicht während eines Updates. Abschaltbar über
+  `hotfix.tmp_full`.
+- Domainhelper 0.17-3: Knoten pendeln nicht mehr zwischen zwei Domains, die am
+  selben Kabel hängen. Getrennt wird nur noch der betroffene Port statt der
+  ganzen Mesh-Bridge.
+- Port-Rollen: Wer nur den ersten Port einer Gruppe ändert, lässt die Rollen
+  der übrigen Ports unberührt.
+- Setup-Seite: Privates WLAN und Client-/Mesh-WLAN lassen sich in einem
+  Speichervorgang ändern, ohne dass eine der Änderungen verloren geht.
