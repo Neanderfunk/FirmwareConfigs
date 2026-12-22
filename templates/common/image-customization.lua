@@ -480,14 +480,16 @@ end
 -- -x-sfp-ka um. Nicht migrierte ERX finden damit keine Manifestzeile, migrierte
 -- (melden -ka) bekommen normale Updates. Die ERX-Migration ist seit 06.11.2026
 -- abgeschlossen, kein bekannter ERX steht mehr auf 2023.2.
--- Xiaomi Redmi AX6S/AX3200 (1.0 -> 2.0): neues Flash-Layout, Neuinstallation
--- ueber factory.bin; steht in Gluons Release Notes 2025.1 neben dem ERX.
+-- Xiaomi Redmi AX6S/AX3200 (1.0 -> 2.0, neues Flash-Layout, Neuinstallation
+-- ueber factory.bin) steht seit 22.12.2026 wieder im Manifest (adorfer): Wer
+-- ihn jetzt in Betrieb nimmt, hat das neue Layout. Ein Knoten, der noch auf
+-- 2023.2 steht, laedt das Image stuendlich, sysupgrade lehnt es ab; er laeuft
+-- weiter wie bisher.
 -- Linksys E8450 UBI (1.0 -> 2.0).
 -- Grundlage: Vergleich DEVICE_COMPAT_VERSION aller Geraete zwischen dem
 -- OpenWrt von Gluon v2023.2.6 und v2025.1.x 0ad3ad5 (27.09.2026); bis Gluon ac283dfb
 -- (OpenWrt 34fa4b1af5) keine Aenderung an DEVICE_COMPAT_VERSION (26.11.2026).
 if device({
-    'xiaomi-redmi-router-ax6s',
     'linksys-e8450-ubi',
 }) then
     disable_manifest()

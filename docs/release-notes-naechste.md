@@ -23,6 +23,15 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
   Maurer).
 - USB-Pakete nur noch auf Geräten mit USB-Port und genug Flash; nicht auf
   Geräten mit 64 MB RAM.
+- Autoupdate für Geräte, deren Name im Manifest nicht passte: Adtran
+  SDG-8612/8614/8622/8632, TP-Link Archer AX80 v1, Wavlink WN536AX6 Rev a,
+  Xiaomi Redmi AX6000 (Stock-Layout), Zyxel EX5601-T0 und WX5600-T0, MikroTik
+  mAP lite und wAPR-2nD, GL.iNet GL-MT2500 (MaxLinear-PHY). Wer schon 2025.1 darauf hat, bekommt ab jetzt Updates.
+- Xiaomi Redmi AX6S: wieder im Autoupdate, für Geräte mit dem neuen
+  Flash-Layout (2025.1 über factory installiert). Von 2023.2 geht es weiter
+  nur von Hand.
+- MikroTik wAP G-5HacT2HnD: ath10k statt ath10k-ct, wegen des Mesh auf 5 GHz.
+  MikroTik wAP ac: speichersparende ath10k-Variante.
 - Geräte mit 64 MB RAM: alle gebauten in den lowmem-Listen (weniger
   Zusatzpakete, dafür stabiler).
 - Domainhelper 0.17 und respondd 3: der letzte Domainwechsel nennt die
