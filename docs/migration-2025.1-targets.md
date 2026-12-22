@@ -594,7 +594,7 @@ unsere sechs echten Broker auf Port 20021:
 * Der Knoten mesht: 70 Originatoren, Gateway ueber `mesh-vpn` mit 1024 MBit,
   Nexthop ein Supernode.
 * Mesh-Adresse erreichbar, und zwar **dieselbe wie vor der Migration**
-  (`2a03:2260:122:315:f29f:c2ff:fe0c:3ddd`, 18 ms) - der Knoten behaelt seine
+  (18 ms) - der Knoten behaelt seine
   Identitaet, nicht bloss irgendeine Konfiguration.
 
 Getestet mit Kernel 6.6.144 und batman-adv 2024.3, also genau der Kombination,

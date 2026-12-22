@@ -291,7 +291,7 @@ Beobachtet wurde die Regel auch scharf — auf dem COVR-X1860, 36 Sekunden nach
 dem Verbinden:
 
 ```
-13:37:52 client0: AP-STA-CONNECTED 8e:45:36:c5:5b:c3
+13:37:52 client0: AP-STA-CONNECTED <Client>
 13:38:28 client0: STA … disassociated due to inactivity
 13:38:29 client0: STA … deauthenticated due to inactivity (timer DEAUTH/REMOVE)
 ```
