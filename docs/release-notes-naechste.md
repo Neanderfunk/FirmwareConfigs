@@ -13,3 +13,8 @@ Stichpunkte seit `24112325sackgasse`. Wird beim Release in
   mit 32 MB RAM vor Speichermangel durch eine endlose Antwort.
 - DNS (dnsmasq): sieben Sicherheitsfixe aus dem Dezember 2026, soweit es
   die Fehler in der alten dnsmasq-Version der Sackgasse gibt.
+- Wöchentlicher Neustart: kein unnötiger Neustart mehr, wenn ntp erst während
+  der Wartezeit kommt.
+- Neu: Neustart, wenn `/tmp` zweimal hintereinander (alle 7 Minuten) zu
+  mindestens 80 % voll ist, nicht während eines Updates. Abschaltbar über
+  `hotfix.tmp_full`.
