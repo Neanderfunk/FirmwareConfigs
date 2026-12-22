@@ -20,15 +20,15 @@
 #           scripts/build-local.sh 21_dias-key ar71xx-tiny
 #
 # Umgebung:
-#   SBRANCH        Release-Name (Vorgabe: 24<MMDDHH>bro, Jahr "verschoben", damit
-#                  kein Feldknoten es als neuer ansieht als 24111216sackgasse).
+#   SBRANCH        Release-Name (Vorgabe: 00<MMDDHH>bro, ohne Jahr, damit
+#                  kein Feldknoten es als neuer ansieht als 24112325sackgasse).
 #                  Umgekehrt flasht der Autoupdater einen Testknoten mit Branch
-#                  sackgasse auf 24111216sackgasse zurueck (an einem Testknoten 04.10.2026
+#                  sackgasse auf das Feld-Release zurueck (an einem Testknoten 04.10.2026
 #                  passiert): am Testknoten nach dem Flash den Autoupdater
 #                  abschalten. Ein Release fuers Feld braucht einen Namen, der
-#                  ueber 24111216sackgasse sortiert (echtes Jahr, 26...).
+#                  ueber 24112325sackgasse sortiert (echtes Jahr, 26...).
 #   RELBRANCH      Autoupdater-Branch und Spalte 1 der sites-Zeile (Vorgabe broken).
-#                  Mit RELBRANCH=sackgasse muss SBRANCH ueber 24111216sackgasse
+#                  Mit RELBRANCH=sackgasse muss SBRANCH ueber 24112325sackgasse
 #                  sortieren, sonst bricht das Skript ab.
 #   EXTRA_SSH_KEY  weitere Public-Key-Datei, wird nur lokal eingebacken. Jede
 #                  Zeile ssh-rsa oder ssh-ed25519 kommt hinein, andere fallen mit
@@ -65,7 +65,7 @@ if [ "${IN_CONTAINER:-}" != 1 ]; then
     EXTRA_SSH_KEY="$(readlink -f "$EXTRA_SSH_KEY")"
     EXTRA=(-v "$EXTRA_SSH_KEY:/extra-ssh-key.pub:ro" -e EXTRA_SSH_KEY=/extra-ssh-key.pub)
   fi
-  SBRANCH="${SBRANCH:-24$(date +%m%d%H)bro}"
+  SBRANCH="${SBRANCH:-00$(date +%m%d%H)bro}"
   RELBRANCH="${RELBRANCH:-broken}"
   # Buildbot-Signatur (Schritt 7) laeuft hier draussen, im Container gibt es
   # kein ecdsautils. Fehlt es, gleich abbrechen statt nach Stunden.
@@ -123,8 +123,8 @@ else
   ALLE=0
 fi
 [ ${#TEMPLATES[@]} -gt 0 ] || { echo "Keine Templates gefunden" >&2; exit 1; }
-if [ "$RELBRANCH" = sackgasse ] && [[ ! "$SBRANCH" > 24111216sackgasse ]]; then
-  echo "SBRANCH=$SBRANCH sortiert nicht ueber 24111216sackgasse: Feldknoten wuerden ihn nicht nehmen" >&2; exit 1
+if [ "$RELBRANCH" = sackgasse ] && [[ ! "$SBRANCH" > 24112325sackgasse ]]; then
+  echo "SBRANCH=$SBRANCH sortiert nicht ueber 24112325sackgasse: Feldknoten wuerden ihn nicht nehmen" >&2; exit 1
 fi
 TARGETS=("$@")
 if [ ${#TARGETS[@]} -eq 0 ]; then

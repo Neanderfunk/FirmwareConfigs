@@ -26,8 +26,9 @@ Alle aktiven Domains, als Release für den Branch `sackgasse`:
 SBRANCH=26MMDDHHsg RELBRANCH=sackgasse scripts/build-local.sh --alle 2>&1 | tee build-alle.log
 ```
 
-- `SBRANCH` muss über `24111216sackgasse` sortieren, sonst nehmen die Knoten
-  im Feld das Release nicht als neuer an. Das Skript prüft das.
+- `SBRANCH` muss über dem Release im Feld sortieren (zurzeit
+  `24112325sackgasse`), sonst nehmen die Knoten es nicht als neuer an. Das
+  Skript prüft das; die Grenze dort nach jedem Release nachziehen.
 - Domains: alle nicht auskommentierten Zeilen in `sites.nefall.sackgasse`,
   je normal und `-key`.
 - Targets: die aktiven aus `targets.conf`.
@@ -35,8 +36,8 @@ SBRANCH=26MMDDHHsg RELBRANCH=sackgasse scripts/build-local.sh --alle 2>&1 | tee 
   steht in `images/<SBRANCH>/build-summary.txt`, die Logs in
   `build-<SBRANCH>-<site>-<target>.log`.
 - Eine einzelne Site: `SBRANCH=… RELBRANCH=sackgasse scripts/build-local.sh 13_dusfl-key`.
-- Testbau: `RELBRANCH=broken`, ohne `SBRANCH` setzt das Skript einen Namen,
-  der unter den Feld-Releases sortiert. Einen Testknoten, der auf Branch
+- Testbau: `RELBRANCH=broken`, ohne `SBRANCH` setzt das Skript einen Namen
+  (`00<MMDDHH>bro`), der unter den Feld-Releases sortiert. Einen Testknoten, der auf Branch
   `sackgasse` steht, flasht der Autoupdater sonst auf das Feld-Release
   zurück: nach dem Flash den Autoupdater abschalten.
 
@@ -60,6 +61,3 @@ SBRANCH=<lauf> RELBRANCH=sackgasse scripts/build-local.sh --nur-site --alle
 ```
 
 Das baut nur die Sites neu zusammen und fasst `gluon/` nicht an.
-
-Auf dem Firmware-Server heißen die Key-Ordner `<domain>.key`, im Bau
-`<domain>-key`.
