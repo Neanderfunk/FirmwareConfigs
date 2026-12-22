@@ -110,7 +110,8 @@ Karteileichen. Gluon 2025.1 unterstützt ohnehin nur Upgrades ab v2022.1.
 
 Datenquelle: `https://map.eulenfunk.de/data/nodes.json`, 1199 Knoten, davon 1115 online
 (Stand 2026-09-05). `https://map.ffdus.de/data/nodes.json` liefert dagegen nur
-`{"version":null,"nodes":null}` und ist unbrauchbar.
+`{"version":null,"nodes":null}` und ist unbrauchbar. Beide Adressen sind überholt,
+seitdem liegen die Daten unter `https://karte.neanderfunk.de/data/nodes.json`.
 
 **835 Knoten melden ein `image_name`** — durchweg die auf v2023.2.5. Sie verteilen sich
 auf **67 verschiedene Namen**, und davon fehlt in Gluon 2025.1:

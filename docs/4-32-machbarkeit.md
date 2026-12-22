@@ -149,7 +149,8 @@ Bastelstücken schön, bei 235 Knoten keine Option.
 
 ## 6. Der Bestand im Feld
 
-Aus `https://map.eulenfunk.de/data/nodes.json`, 1199 Knoten:
+Aus `https://map.eulenfunk.de/data/nodes.json` (heute
+`https://karte.neanderfunk.de/data/nodes.json`), 1199 Knoten:
 
 | Gerät | Knoten |
 |---|---|
