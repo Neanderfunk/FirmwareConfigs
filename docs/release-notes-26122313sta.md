@@ -168,7 +168,7 @@ Quelle: [gluon-patches-hardware](https://github.com/Neanderfunk/gluon-patches-ha
 - Auf Geräten mit 64 MB RAM fehlt mit dem schlankeren Paket-Set auch WPA3/OWE.
 - Xiaomi Redmi AX6S: Von 2023.2 auf diese Version geht es nur von Hand.
   Linksys E8450 (UBI) bekommt weiter keine automatischen Updates.
-- Extreme Networks AP3825i: Nach dem Update kann der erste Start rund 7 Minuten
-  dauern. Bitte solange nicht den Strom ziehen.
+- Extreme Networks AP3825i: Nach dem Update kann der erste Start bis zu
+  10 Minuten dauern. Bitte solange nicht den Strom ziehen.
 - Alles Weitere wie bei
   [`26120519sta`](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2025.1.3-11-gac283df_26120519sta).
