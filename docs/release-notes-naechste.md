@@ -76,3 +76,6 @@ Releases entstehen. Wird beim Release in `release-notes-<version>.md`
 - ddhcpd (IPv4-Adressen für Clients): startet nach `gluon-reload` wieder mit.
   Bisher lief er danach ohne Verbindung zu den anderen Knoten weiter, bis zum
   nächsten Neustart des Dienstes.
+- Mesh am LAN: Auf Geräten mit mehreren einzelnen LAN-Ports und eigener
+  LAN-MAC (gefunden am Mercusys MR80X v2) fallen die LAN-Ports beim Neuladen
+  des Netzwerks nicht mehr kurz aus dem Mesh.
