@@ -9,10 +9,6 @@ mehr vertragen, vor allem Geräte mit 4 MB Flash und 32 MB RAM. Welche das
 sind, steht in den
 [Release Notes 24112319sackgasse](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2021.1.2-21-g71345033_24112319sackgasse).
 
-**Wo es die Firmware gibt:** auf dem
-[Firmware-Server](https://firmware.neanderfunk.de/firmware/sackgasse/), nach Ort
-sortiert.
-
 **Auto-Update:** Router im Zweig `sackgasse` mit eingeschaltetem Auto-Update
 holen sich diese Version von selbst. Die Einstellungen bleiben erhalten.
 Verteilt wird sie seit dem 24.12.2026.
