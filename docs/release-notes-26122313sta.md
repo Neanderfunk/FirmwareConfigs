@@ -23,6 +23,9 @@ Diese Release Notes beschreiben, was sich seit `26121002sta`
 ([Release Notes](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2025.1.3-11-gac283df_26121002sta))
 geändert hat.
 
+Die Zusammenfassung ohne Technikdetails steht im
+[Blogbeitrag](https://neanderfunk.de/firmware-update-zu-weihnachten-sicherheitsfixes-und-weniger-neustarts/).
+
 Rückmeldungen bitte an:
 
 - Matrix: [#freifunk:neanderfunk.de](https://matrix.to/#/#freifunk:neanderfunk.de)
