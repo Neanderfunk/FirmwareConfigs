@@ -40,13 +40,13 @@ Rückmeldungen bitte an:
 | Paketfeed | [Neanderfunk/packages `fc9ae40`](https://github.com/Neanderfunk/packages/tree/fc9ae40) (vorher `d34eed8`) |
 | Patches | [gluon-patches-packages `93dc024`](https://github.com/Neanderfunk/gluon-patches-packages/tree/93dc024) (vorher `0a96b74`), [gluon-patches-hardware `7658720`](https://github.com/Neanderfunk/gluon-patches-hardware/tree/7658720) (vorher `2262919`), [gluon-patches-fixes `079bf59`](https://github.com/Neanderfunk/gluon-patches-fixes/tree/079bf59) (vorher `7355966`) |
 
-## Kurz für Nutzer
+## Kurz für Nutzende
 
 - **Sicherheitsfixe** für den DNS-Cache, den jeder Router für die Geräte im
   Freifunk-WLAN betreibt, und für WLAN-Treiber.
 - **Weniger Neustarts:** Wer sein Freifunk-WLAN nachts oder per Taster
   abschaltet, löst damit keinen Neustart mehr aus.
-- **Abgebrochene Updates** lassen den Router nicht mehr ohne Netz zurück.
+- **Abgebrochene Updates** (im ungünstigen Moment abbrechende) lassen den Router nicht mehr ohne Netz zurück.
 - **Automatische Updates** für 15 weitere Modelle, die Liste steht unten.
 - **Mesh per Kabel:** Router pendeln nicht mehr zwischen zwei Orten, die am
   selben Kabel hängen.
@@ -55,9 +55,9 @@ Rückmeldungen bitte an:
 
 - **DNS (dnsmasq):** 36 Sicherheitsfixe, die in OpenWrt 24.10 noch fehlen,
   darunter CVE-2026-149676 (CVSS 9.2) und CVE-2026-133730. Ein Teil betrifft
-  Funktionen, die bei uns aus sind (etwa DNSSEC).
+  Funktionen, die bei uns deaktiviert sind (etwa DNSSEC).
   Quelle: [security/dnsmasq-fixes](https://github.com/Neanderfunk/gluon-patches-fixes/tree/079bf59/security)
-- **WLAN (mt76):** Fünf Fixe prüfen fehlerhafte WLAN-Rahmen, bevor sie den
+- **WLAN (mt76):** Fünf Fixe prüfen fehlerhafte WLAN-Frames, bevor sie den
   Router zum Absturz bringen (mt7915/MT7981/MT7986, mt7615, mt7603, mt76x02).
   Keine CVE.
   Quelle: [security/mt76-rx-fixes](https://github.com/Neanderfunk/gluon-patches-fixes/tree/079bf59/security)
@@ -73,12 +73,11 @@ Rückmeldungen bitte an:
 - **MT7663** (u.a. Archer C50 v6, WR902AC v4): Broadcast- und
   Multicast-Verkehr bleibt nicht mehr hängen, wenn sich das letzte Gerät im
   Stromsparmodus abmeldet.
-- **mt76x02:** Im privaten WLAN geht der erste Rahmen nach dem Verbinden nicht
+- **mt76x02:** Im privaten WLAN geht der erste Frame nach dem Verbinden nicht
   mehr verloren.
 - **WLAN-Mesh (mac80211):** Kommt ein Nachbar mit anderer Kanalbreite oder
   anderen HT-Einstellungen wieder, erfahren ath10k, ath11k und mt7915 davon und
-  wählen passende Datenraten. Backport eines offenen Patches von Florian
-  Maurer.
+  wählen passende Datenraten. Backport eines offenen Patches von maurerle.
   Quelle: [kernel/mac80211-mesh-peer-capa](https://github.com/Neanderfunk/gluon-patches-hardware/tree/7658720/kernel)
 - **MikroTik wAP G-5HacT2HnD:** ath10k statt ath10k-ct, für das Mesh auf 5 GHz.
   **MikroTik wAP ac:** speichersparende ath10k-Variante.
@@ -103,11 +102,11 @@ also mit 2025.1 über das Factory-Image installiert.
 
 Quelle: [gluon-patches-hardware](https://github.com/Neanderfunk/gluon-patches-hardware/tree/7658720)
 
-## Updates und Selbstprüfung
+## Updates und Eigendiagnose
 
 - **Abgebrochenes Update:** Bricht ein Update nach dem Start von sysupgrade ab,
   laufen Netz und Dienste von selbst wieder an. Bisher blieb der Router bis
-  zum Neustart von Hand ohne Netz.
+  zum manuellen Neustart ohne Netz.
 - **WLAN abgeschaltet:** Schaltet der Zeitplan (ap-timer) oder der WLAN-Taster
   das Freifunk-WLAN ab, folgt nicht mehr nach rund 15 Minuten ein Neustart.
   Der Zeitplan greift erst, wenn die Uhr per ntp gestellt ist.
@@ -166,7 +165,7 @@ Quelle: [gluon-patches-hardware](https://github.com/Neanderfunk/gluon-patches-ha
 
 - Änderungen an Name oder Standort erscheinen bis zu eine Minute später auf der
   Karte.
-- Auf Geräten mit 64 MB RAM fehlt mit dem schlankeren Paket-Set auch WPA3/OWE.
+- Auf Geräten mit 64 MB RAM fehlt mit dem schlankeren Paket-Set auch WPA3/OWE ("Freifunk verschluesselt").
 - Xiaomi Redmi AX6S: Von 2023.2 auf diese Version geht es nur von Hand.
   Linksys E8450 (UBI) bekommt weiter keine automatischen Updates.
 - Extreme Networks AP3825i: Nach dem Update kann der erste Start bis zu
