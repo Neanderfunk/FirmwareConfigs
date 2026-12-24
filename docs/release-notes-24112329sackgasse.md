@@ -1,8 +1,8 @@
-# Release Notes 24112328sackgasse
+# Release Notes 24112329sackgasse
 
 **Neanderfunk-Firmware "Sackgasse" auf Basis von Gluon 2021.1**
 
-Version `24112328sackgasse`.
+Version `24112329sackgasse`.
 
 Die Sackgasse ist die Firmware für Router, die unsere aktuelle Firmware nicht
 mehr vertragen, vor allem Geräte mit 4 MB Flash und 32 MB RAM. Welche das
@@ -15,10 +15,12 @@ sortiert.
 
 **Auto-Update:** Router im Zweig `sackgasse` mit eingeschaltetem Auto-Update
 holen sich diese Version von selbst. Die Einstellungen bleiben erhalten.
+Verteilt wird sie seit dem 24.12.2026.
 
 Diese Release Notes beschreiben, was sich seit `24112325sackgasse`
 ([Release Notes](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2021.1.2-21-gb238f62e_24112325sackgasse))
-geändert hat. Gluon, OpenWrt und die Liste der Geräte sind unverändert.
+geändert hat. Für die Zwischenstände, darunter `24112328sackgasse`, gab es kein
+eigenes Release. Gluon, OpenWrt und die Liste der Geräte sind unverändert.
 
 Rückmeldungen bitte an:
 
@@ -31,7 +33,7 @@ Rückmeldungen bitte an:
 
 | | |
 |---|---|
-| Gluon | [`3181e496`](https://github.com/freifunk-gluon/gluon/commit/3181e496f4b79234beec1a90ed9fca206a6708c7) (Zweig v2021.1.x), wie 24112325sackgasse; im Image `gluon-v2021.1.2-21-g156291ed+` |
+| Gluon | [`3181e496`](https://github.com/freifunk-gluon/gluon/commit/3181e496f4b79234beec1a90ed9fca206a6708c7) (Zweig v2021.1.x), wie 24112325sackgasse; im Image `gluon-v2021.1.2-21-gf1d6dcc1+` |
 | Site und Build | [FirmwareConfigs `9eb4e9d`](https://github.com/Neanderfunk/FirmwareConfigs/tree/9eb4e9d) (vorher `e7ab31e`) |
 | Paketfeed | [Neanderfunk/packages `793b814`](https://github.com/Neanderfunk/packages/tree/793b814) (vorher `ef98e71`) |
 | Patches | [gluon-patches-packages `1957f5e`](https://github.com/Neanderfunk/gluon-patches-packages/tree/1957f5e) (vorher `f226a7f`), [gluon-patches-hardware `9c233b6`](https://github.com/Neanderfunk/gluon-patches-hardware/tree/9c233b6) (vorher `8d2460c`), [gluon-patches-fixes `e1c79a5`](https://github.com/Neanderfunk/gluon-patches-fixes/tree/e1c79a5) (vorher `9941d30`) |
