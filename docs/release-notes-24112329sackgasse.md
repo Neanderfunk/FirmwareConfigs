@@ -18,6 +18,9 @@ Diese Release Notes beschreiben, was sich seit `24112325sackgasse`
 geändert hat. Für die Zwischenstände, darunter `24112328sackgasse`, gab es kein
 eigenes Release. Gluon, OpenWrt und die Liste der Geräte sind unverändert.
 
+Die Zusammenfassung ohne Technikdetails steht im
+[Blogbeitrag](https://neanderfunk.de/firmware-update-zu-weihnachten-sicherheitsfixes-und-weniger-neustarts/).
+
 Rückmeldungen bitte an:
 
 - Matrix: [#freifunk:neanderfunk.de](https://matrix.to/#/#freifunk:neanderfunk.de)
