@@ -17,6 +17,7 @@ automatische Updates.
 
 **Auto-Update:** Router mit eingeschaltetem Auto-Update holen sich diese
 Version von selbst. Einstellungen, Knotenname und Ort bleiben erhalten.
+Verteilt wird sie seit dem 24.12.2026.
 
 Diese Release Notes beschreiben, was sich seit `26121002sta`
 ([Release Notes](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2025.1.3-11-gac283df_26121002sta))
