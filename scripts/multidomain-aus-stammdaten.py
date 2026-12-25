@@ -38,8 +38,14 @@ Ohne --schreiben entsteht templates/multidomain.neu/, und das Skript
 vergleicht dateiweise mit templates/multidomain/.
 Rueckgabe: 0 gleich (bzw. geschrieben), 1 Unterschiede, 2 Fehler.
 
+--schreiben legt dazu templates/multidomain.sha256 an, die Pruefsummen aller
+Eingaben im Repo und aller erzeugten Dateien. build.sh vergleicht sie vor jedem
+Lauf und braucht dafuer keine Stammdaten. Am 25.12.2026 stand eine Korrektur
+nur in templates/common/site.conf, und der Lauf 26122515bro baute ohne sie.
+
 SPDX-License-Identifier: BSD-3-Clause
 """
+import hashlib
 import importlib.util
 import json
 import os
@@ -58,6 +64,10 @@ EXPORT = "erzeugt/firmware-multidomain.json"
 SCHEMA = 1
 VORLAGE = "templates/common"
 ZIEL = "templates/multidomain"
+SUMMEN = ZIEL + ".sha256"
+# Eingaben im Repo, dazu die i18n-Dateien aus I18N
+EINGABEN = ["scripts/lua-nach-json.lua", "scripts/multidomain-aus-stammdaten.py",
+            "scripts/sites-aus-stammdaten.py", VORLAGE + "/site.conf", VORLAGE + "/site.mk"]
 # je Autoupdater-Zweig eine sites-Datei; Release-Kuerzel (sta/bro) und
 # Autoupdater-Zweig kommen aus RELBRANCH, sonst sind beide gleich
 SITES = {"stable": "sites.nefall.multi", "broken": "sites.nefall.multi.bro"}
@@ -368,6 +378,25 @@ def ohne(d, pfade):
     return d
 
 
+def pruefsummen(baum, sites_ort):
+    """Inhalt von SUMMEN (Format von sha256sum) fuer den erzeugten Baum in
+    baum, die sites-Dateien liegen in sites_ort. Genannt sind die Pfade, unter
+    denen alles am Ende steht. Symlinks fehlen: Sie zeigen auf common."""
+    ort = {p: p for p in EINGABEN + [sas.KONF] + [f"{VORLAGE}/i18n/{n}" for n in I18N]}
+    for s in SITES.values():
+        ort[s] = os.path.join(sites_ort, s)
+    for wurzel, _, dateien in os.walk(baum):
+        for n in dateien:
+            p = os.path.join(wurzel, n)
+            if not os.path.islink(p) and n not in SITES.values():
+                ort[os.path.join(ZIEL, os.path.relpath(p, baum))] = p
+    zeilen = []
+    for name in sorted(ort):
+        with open(ort[name], "rb") as f:
+            zeilen.append(f"{hashlib.sha256(f.read()).hexdigest()}  {name}\n")
+    return "".join(zeilen)
+
+
 def main():
     args = sys.argv[1:]
     schreiben = "--schreiben" in args
@@ -586,7 +615,9 @@ def main():
         for sites in SITES.values():
             shutil.move(os.path.join(raus, sites), sites)
         shutil.move(raus, ZIEL)
-        print(f"{ZIEL}/ und {', '.join(SITES.values())}: geschrieben")
+        with open(SUMMEN, "w", encoding="utf-8") as f:
+            f.write(pruefsummen(ZIEL, "."))
+        print(f"{ZIEL}/, {', '.join(SITES.values())} und {SUMMEN}: geschrieben")
         return 0
     sites_neu = [os.path.join(raus, s) for s in SITES.values()]
     r = subprocess.run(["diff", "-r", "--no-dereference"]
@@ -600,6 +631,13 @@ def main():
         d = subprocess.run(["diff", alt, neu], capture_output=True, text=True)
         if d.returncode != 0:
             r2 = subprocess.CompletedProcess([], 1, r2.stdout + d.stdout, r2.stderr + d.stderr)
+    # Auch bei gleichem Ergebnis: Eine geaenderte Eingabe (etwa ein Kommentar in
+    # common/site.conf) braucht neue Pruefsummen, sonst haelt build.sh an.
+    alt = open(SUMMEN, encoding="utf-8").read() if os.path.isfile(SUMMEN) else ""
+    if r.returncode == 0 and r2.returncode == 0 and alt != pruefsummen(raus, raus):
+        print(f"{ZIEL}/: gleich, aber {SUMMEN} ist veraltet. Mit --schreiben erneuern.")
+        shutil.rmtree(raus)
+        return 1
     if r.returncode == 0 and r2.returncode == 0:
         print(f"{ZIEL}/: gleich")
         shutil.rmtree(raus)
