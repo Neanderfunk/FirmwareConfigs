@@ -273,8 +273,9 @@ local lowflash = device({
 
 -- Seit Gluon 2026.1 'tiny' wegen des Flashs, aber mit 128 MB RAM. Sie hatten
 -- unter 2025.1 WPA3, OWE und usteer und behalten sie, siehe Reihenfolge oben.
--- Nach dem ersten Bau pruefen, ob es passt: Images vorhanden, Overlay ueber
--- OVERLAY_WARN_KB (25.12.2026, noch nicht gebaut).
+-- Gebaut mit 26122515bro: CPE710 v2 passt, C6 v2 hat 384 KB Overlay (unter
+-- OVERLAY_WARN_KB), am Geraet noch nicht getestet. Reicht das nicht, faellt beim
+-- C6 v2 wpa3 weg (232 KB).
 local tiny_genug_ram = device({
     'tp-link-archer-c6-v2-eu-ru-jp',
     'tp-link-cpe710-v2',
@@ -298,6 +299,8 @@ end
 -- apk so abwaehlen, wie Gluon es fuer 'tiny' tut (scripts/target_config_lib.lua).
 -- Folge: kein Nachinstallieren von Paketen, kein https vom Knoten aus. Der
 -- Autoupdater braucht beides nicht.
+-- Ergebnis im Lauf 26122515bro: UniFi AP 728 KB (Key 664), Rocket M XM 664 KB,
+-- NanoStation M XW 768 KB.
 local wenig_overlay = device({
     'ubiquiti-unifi-ap',               -- ath79, 8 MB Flash
     'ubiquiti-rocket-m-xm',            -- ath79, 8 MB Flash
