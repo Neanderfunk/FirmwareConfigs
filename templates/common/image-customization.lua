@@ -289,11 +289,37 @@ if tiny_genug_ram then
     }
 end
 
+-- Zu wenig Overlay fuer alles: Mit 2026.1 blieben im Probebau 26122502bro nur
+-- 280 KB (UniFi AP, Rocket M XM; Rocket M als Key-Image 216 KB) bzw. 384 KB
+-- (NanoStation M XW), unter OVERLAY_WARN_KB. Hier fallen Paketmanager und tls
+-- weg, sqm und sftp bleiben. Abweichung von der Reihenfolge oben (25.12.2026):
+-- Beide zusammen machen auch libmbedtls ueberfluessig (die Geraete haben kein
+-- wpa3) und bringen weit mehr als sqm und sftp.
+-- apk so abwaehlen, wie Gluon es fuer 'tiny' tut (scripts/target_config_lib.lua).
+-- Folge: kein Nachinstallieren von Paketen, kein https vom Knoten aus. Der
+-- Autoupdater braucht beides nicht.
+local wenig_overlay = device({
+    'ubiquiti-unifi-ap',               -- ath79, 8 MB Flash
+    'ubiquiti-rocket-m-xm',            -- ath79, 8 MB Flash
+    'ubiquiti-nanostation-m-xw',       -- ath79, 8 MB Flash
+})
+
+if wenig_overlay then
+    packages {
+        '-apk-mbedtls',                -- openwrt
+        '-apk',                        -- openwrt
+    }
+end
+
 if not device_class('tiny') and not lowmem_dualradio then
     features {
-        'tls',
         'web-cellular',
     }
+    if not wenig_overlay then
+        features {
+            'tls',
+        }
+    end
     -- wpa3 nur mit genug RAM (adorfer 01.10.2026): ohne das Feature richtet
     -- Gluon kein OWE-BSS ein (device_supports_mfp), und das zweite BSS je
     -- Radio kostet auf 64-MB-Geraeten RAM, den sie nicht haben. Ohne wpa3
