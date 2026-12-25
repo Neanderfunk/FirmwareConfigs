@@ -9,15 +9,19 @@
 # Eine Aenderung hier (neuer Commit) aendert den Fingerabdruck des golden
 # tree, der naechste Lauf baut ihn also neu.
 
-PATCHREPOS="hardware fixes packages"
+# packages fehlt voruebergehend: die Patches dort gelten der Statusseite und
+# dem Setup-Mode von Gluon 2025.1 und passen auf 2026.1 nicht. Wieder
+# aufnehmen, sobald es dort v2026.1.x gibt; bis dahin haben Testbauten Gluons
+# eigene Statusseite.
+PATCHREPOS="hardware fixes"
 
 PATCHREPO_HARDWARE_REPO=https://github.com/Neanderfunk/gluon-patches-hardware.git
-PATCHREPO_HARDWARE_BRANCH=v2025.1.x
-PATCHREPO_HARDWARE_COMMIT=7658720aff8e34e078069c6afb5f485809222fc2
+PATCHREPO_HARDWARE_BRANCH=v2026.1.x
+PATCHREPO_HARDWARE_COMMIT=72b715d8d0a1433479442bd7834e943ae5a5b923
 
 PATCHREPO_FIXES_REPO=https://github.com/Neanderfunk/gluon-patches-fixes.git
-PATCHREPO_FIXES_BRANCH=v2025.1.x
-PATCHREPO_FIXES_COMMIT=079bf5976b0527b4b6e0b28ef17c64c659ac02ed
+PATCHREPO_FIXES_BRANCH=v2026.1.x
+PATCHREPO_FIXES_COMMIT=850ddb470994ada2e3854a46b13051e95957f996
 
 PATCHREPO_PACKAGES_REPO=https://github.com/Neanderfunk/gluon-patches-packages.git
 PATCHREPO_PACKAGES_BRANCH=v2025.1.x

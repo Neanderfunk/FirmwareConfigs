@@ -1,4 +1,4 @@
-# site.mk Neanderfunk fuer Gluon v2025.1.x
+# site.mk Neanderfunk fuer Gluon v2026.1.x
 
 DEFAULT_GLUON_RELEASE := SBRANCH
 GLUON_RELEASE ?= $(DEFAULT_GLUON_RELEASE)

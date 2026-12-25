@@ -1,5 +1,5 @@
 -- ERZEUGT von scripts/usb-geraete.py, nicht von Hand aendern.
--- Stand: gluon=ac283dfb5aa7 openwrt=34fa4b1af5a3 hardware=7658720aff8e
+-- Stand: gluon=02a62062d488 openwrt=28b2ec11ef18 hardware=72b715d8d0a1
 -- Gluon-Geraete mit USB-Port: OpenWrt-Profil bringt einen USB-Host-Treiber
 -- mit UND der Device-Tree schaltet einen USB-Knoten ein.
 -- Eingebunden von image-customization.lua per include(); gibt zwei
@@ -73,6 +73,7 @@ local usb_port = device({
     -- ipq40xx-generic
     'aruba-ap-303h',
     'asus-lyra-map-ac2200',
+    'asus-lyra-mini-map-ac1300',
     'avm-fritz-box-4040',
     'avm-fritz-box-7530',
     'gl.inet-gl-ap1300',
@@ -123,6 +124,7 @@ local usb_port = device({
     'gl.inet-gl-mt3000',
     'gl.inet-gl-mt6000',
     'openwrt-one',
+    'tp-link-fr365-v1',
     'acer-predator-connect-w6',
     'acer-predator-connect-w6d',
     'asus-tuf-ax4200q',
@@ -151,6 +153,7 @@ local usb_port = device({
     'gl.inet-gl-ax1800',
     'gl.inet-gl-axt1800',
     -- qualcommax-ipq807x
+    'linksys-mx4200v1',
     'linksys-mx5300',
     -- ramips-mt7620
     'asus-rt-ac51u',
@@ -175,6 +178,7 @@ local usb_port = device({
     'netgear-r6260',
     'netgear-wac104',
     'netgear-wndr3700-v5',
+    'plasma-cloud-pax1800-lite',
     'wavlink-ws-wn572hp3-4g',
     'xiaomi-mi-router-3g',
     'zbtlink-zbt-wg3526-16m',

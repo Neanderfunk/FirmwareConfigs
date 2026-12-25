@@ -177,11 +177,11 @@ echo "Patches anwenden (Patch-Repos, dann patches/), Phase $PHASE ..."
 if [ "$PHASE" = "pre-update" ]; then
 
   for repo in $PATCHREPOS; do fetch_patchrepo "$repo"; done
-  for repo in $PATCHREPOS; do apply_patchrepo "$repo"; done
 
-  # Legt eine Datei im Gluon-Baum ab, die "make update" gleich darauf auf ein
-  # Modul anwendet. Sie muss deshalb hier stehen und nicht unten.
-  run_patch build/add-gluon-package-patches.sh  "Paketpatch fuer packages/gluon bereitlegen (opkg-Keys)"
+  # Zuerst die Modul-Pins: "make update" holt danach genau diese Staende.
+  run_patch build/bump-gluon-modules.sh  "Modul-Pins (OpenWrt, Feeds)"
+
+  for repo in $PATCHREPOS; do apply_patchrepo "$repo"; done
 
   echo
   echo "Phase pre-update abgeschlossen."

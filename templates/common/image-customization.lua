@@ -1,4 +1,4 @@
--- image-customization.lua fuer Freifunk im Neanderland, Gluon v2025.1.x
+-- image-customization.lua fuer Freifunk im Neanderland, Gluon v2026.1.x
 
 features {
     'autoupdater',
@@ -34,7 +34,7 @@ features {
 --   openwrt-packages  OpenWrt-Feed "packages"
 --
 -- Vorsicht: der Namensvorsatz sagt nichts ueber den Feed.
--- Die ffac-Pakete liegen unter 2025.1 alle in den community-packages, einen
+-- Die ffac-Pakete liegen seit 2025.1 alle in den community-packages, einen
 -- eigenen ffac-Feed gibt es nicht mehr.
 packages {
     'ff-mesh-vpn-tunneldigger',           -- community (ersetzt das Feature mesh-vpn-tunneldigger)
@@ -42,7 +42,7 @@ packages {
     'respondd-module-airtime',            -- gluon-packages
     'iwinfo',                             -- openwrt
     -- Bewusst kein haveged mehr: Entropie liefert urngd (seit OpenWrt 23.05),
-    -- und der Kernel (seit 5.15, heute 6.6) initialisiert seinen CRNG auch
+    -- und der Kernel (seit 5.15, heute 6.12) initialisiert seinen CRNG auch
     -- ohne Hilfe. haveged kostete ~1,6 MB RSS (WDR3600), auf 64-MB-Geraeten
     -- zu viel.
     'socat',                              -- openwrt-packages
@@ -68,7 +68,7 @@ packages {
     'neanderfunk-status-page',            -- neanderfunk (Uebersetzungen der Neanderfunk-Zeilen der Statusseite; gluon-patches-packages statuspage-i18n)
     -- Config-Mode auf einer Seite, neues Theme. Das Theme-Paket liefert wie
     -- gluon-config-mode-theme view/theme/layout.html (PROVIDES), deshalb muss
-    -- Gluons Theme raus, sonst bricht opkg den Image-Bau ab. Zurueck zum
+    -- Gluons Theme raus, sonst bricht apk den Image-Bau ab. Zurueck zum
     -- alten Config-Mode: beide Zeilen entfernen.
     '-gluon-config-mode-theme',           -- gluon
     'neanderfunk-setup-mode',             -- neanderfunk (zieht neanderfunk-config-mode-theme)
@@ -91,8 +91,8 @@ packages {
 
 -- Die Karte (karte.neanderfunk.de) liest lowmem_dualradio, lowmem_singleradio,
 -- lowflash und usb_wenig_flash (usb-geraete.lua) per Name aus dem Zweig
--- v2025.1.x. Umbenennen oder Verschieben nur mit Bescheid an die Karte,
--- sonst bleibt sie beim alten Stand.
+-- v2025.1.x, nach dem Umstieg aus diesem hier. Umbenennen oder Verschieben nur
+-- mit Bescheid an die Karte, sonst bleibt sie beim alten Stand.
 
 -- 64 MB RAM und zwei Radios: RAM-Druck bis zum OOM. Auf dem Archer C25 v1
 -- (ath9k + ath10k) bleiben fuer den Datei-Cache rund 3 MB, jeder Cron-Job
@@ -100,8 +100,8 @@ packages {
 -- meisten davon deshalb als broken ("64M ath9k + ath10k", "OOM with 5GHz").
 -- Liste aus Gluons Device-Definitionen und der OpenWrt Table of Hardware
 -- (RAM, Baender): alle Geraete unserer Targets mit 64 MB und 2 Radios.
--- Archer C60 v1, D50 v1 und WNDR3700 v1/v2 sind bei Gluon nicht 'tiny' und
--- bekaemen sonst tls, wpa3, sqm und usteer.
+-- Archer D50 v1 und WNDR3700 v1/v2 sind bei Gluon nicht 'tiny' und bekaemen
+-- sonst tls, wpa3, sqm und usteer.
 -- Ausfuehrlich: freifunk-docs lowmem-dualband-64mb-2023.2.md.
 local lowmem_dualradio = device({
     'avm-fritz-wlan-repeater-1750e',   -- ath9k + ath10k
@@ -261,12 +261,33 @@ end
 -- behalten, Einschraenkungen nur so weit noetig).
 -- Reihenfolge bei Engpass (adorfer 30.09.2026): zuerst Wartungskomfort,
 -- zuletzt, was den Nutzenden zugute kommt. Also streichen in dieser Folge:
--- sqm (~146 KB), sftp (~47 KB), tls (~109 KB), '-opkg' (~47 KB), und erst
--- danach usteer (~25 KB) oder wpa3 (damit auch OWE).
+-- sqm (~146 KB), sftp (~47 KB), tls (~109 KB), der Paketmanager (opkg
+-- ~47 KB, apk ist groesser), und erst danach usteer (~25 KB) oder wpa3 (damit
+-- auch OWE).
+-- C6 v2 ist seit Gluon 2026.1 'tiny' und verliert damit die ersten vier von
+-- selbst; wpa3 und usteer behaelt er ueber tiny_genug_ram.
 local lowflash = device({
     'tp-link-archer-c6-v2-eu-ru-jp',   -- ath79, safeloader
     'tp-link-archer-c7-v4',            -- ath79, safeloader
 })
+
+-- Seit Gluon 2026.1 'tiny' wegen des Flashs, aber mit 128 MB RAM. Sie hatten
+-- unter 2025.1 WPA3, OWE und usteer und behalten sie, siehe Reihenfolge oben.
+-- Nach dem ersten Bau pruefen, ob es passt: Images vorhanden, Overlay ueber
+-- OVERLAY_WARN_KB (25.12.2026, noch nicht gebaut).
+local tiny_genug_ram = device({
+    'tp-link-archer-c6-v2-eu-ru-jp',
+    'tp-link-cpe710-v2',
+})
+
+if tiny_genug_ram then
+    features {
+        'wireless-encryption-wpa3',
+    }
+    packages {
+        'ffda-gluon-usteer',              -- community
+    }
+end
 
 if not device_class('tiny') and not lowmem_dualradio then
     features {
@@ -335,7 +356,7 @@ pkgs_usb_storage = {
     'block-mount',
     'blkid',
     'kmod-fs-ext4',
-    'kmod-fs-ntfs',
+    'kmod-fs-ntfs3',        -- ersetzt kmod-fs-ntfs, das es mit Kernel 6.12 nicht mehr gibt
     'kmod-fs-vfat',
     'kmod-usb-storage',
     'kmod-usb-storage-extras',-- Kartenleser
@@ -359,6 +380,7 @@ pkgs_usb_net = {
     'kmod-usb-net-asix-ax88179',
     'kmod-usb-net-cdc-eem',
     'kmod-usb-net-cdc-ether',
+    'kmod-usb-net-cdc-ncm', -- zog bis OpenWrt 24.10 rtl8152 mit; Adapter mit AX88179B u. a. (Gluon #3859)
     'kmod-usb-net-cdc-subset',
     'kmod-usb-net-dm9601-ether',
     'kmod-usb-net-hso',
@@ -428,15 +450,6 @@ if device({
     packages {'ethtool'}                 -- openwrt
 end
 
--- Geraet ohne Reset-Taster, kommt nur mit einem eigenen Paket in den Setup-Mode
--- https://github.com/freifunk-gluon/community-packages/tree/main/ffda-network-setup-mode
-if device({
-    'zyxel-nwa55axe',
-}) then
-    packages {'ffda-network-setup-mode'}  -- community
-    broken(false)
-end
-
 if target('x86', '64') then
     -- Guest Agent fuer QEMU und VMware
     packages {
@@ -456,12 +469,9 @@ if target('bcm27xx') then
 end
 
 -- mt7915: Unter 2023.2 kamen hier ffac-mt7915-maxinactivity und
--- neanderfunk-mt7915-backlog hinzu (Backlog, openwrt/mt76#1009). Unter 2025.1
--- gibt es ffac-mt7915-maxinactivity nicht mehr, und der Feed hat
--- neanderfunk-mt7915-backlog entfernt. Gluons Patch 0012 (PLE-Queues leeren)
--- ist dabei NICHT im Image: gluon-patches-hardware kernel/mt7915-ps-aql
--- (adb6e53, ab a50d4b3) ersetzt ihn durch die Power-Save/AQL-Patches aus Gluon
--- main (#3673); ihre Wirkung im Feld ist noch nicht ausgewertet.
+-- neanderfunk-mt7915-backlog hinzu (Backlog, openwrt/mt76#1009), beide gibt es
+-- nicht mehr. Die Power-Save/AQL-Patches (#3673), unter 2025.1 aus
+-- gluon-patches-hardware kernel/mt7915-ps-aql, bringt Gluon 2026.1 selbst mit.
 -- neanderfunk-hotfix wifi_firmware bleibt. Vorgeschichte (Stand OpenWrt 23.05)
 -- in docs/mt7915-analyse.md, Neubewertung im Feed
 -- docs/gluon-2025.1-kompatibilitaet.md (50b249a).

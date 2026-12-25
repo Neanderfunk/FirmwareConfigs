@@ -18,15 +18,19 @@ rootless overlayfs Worker) samt Rohdaten liegt im
 
 ### Voraussetzungen
 
-- Die Abhängigkeiten von Gluon 2025.1 (siehe Gluons „Getting Started“), dazu
+- Die Abhängigkeiten von Gluon 2026.1 (siehe Gluons „Getting Started“), dazu
   `ecdsautils` (signiert die Manifeste), `lua5.1`, `python3` (Collector,
   optional), `rsync` und `tmux` oder `screen`.
-- **Neu gegenüber 2023.2:** OpenWrt 24.10 übersetzt BPF-Programme und braucht
+- OpenWrt übersetzt seit 24.10 BPF-Programme und braucht
   dafür auf dem Host `clang` und `llvm`, außerdem `libelf-dev`, `libssl-dev`,
   `zlib1g-dev`, `libncurses5-dev`, `python3-dev` und `python3-pyelftools`.
   Ohne sie bricht der Bau nach über hundert Paketen ab.
-- Dieser Zweig (`v2025.1.x`) pinnt Gluon in `build.conf` (`GLUON_COMMIT`).
-  Für den Zweig `v2023.2.x` gilt: Host-Compiler bis GCC 13.
+- Dieser Zweig (`v2026.1.x`) pinnt Gluon in `build.conf` (`GLUON_COMMIT`).
+- **Neu gegenüber 2025.1:** OpenWrt 25.12 signiert die Paketfeeds (apk) mit
+  einem eigenen Schlüssel. Der öffentliche Teil steht in `buildkeys/`
+  (`APK_PUBKEY_FILE`), den privaten braucht der Build-Host, sein Pfad steht in
+  `build.local.conf` (`APK_SIGNKEY_FILE`). Wer selbst baut, legt ein eigenes
+  Paar an, siehe `docs/build-sh.md` im ParallelBuildsystem, Kapitel 3.5.
 - Parallelbetrieb (`WORKERS` > 1) braucht zusätzlich rootless overlayfs, siehe
   `docs/build-sh.md` im ParallelBuildsystem, Kapitel 7.9. Fehlt es, bricht
   `build.sh` ab; seriell baut es dann nur mit `--force` oder `WORKERS=1`.
@@ -38,7 +42,7 @@ Beide Repos nebeneinander:
 
 ```
 git clone https://github.com/Neanderfunk/ParallelBuildsystem
-git clone https://github.com/Neanderfunk/FirmwareConfigs -b v2025.1.x
+git clone https://github.com/Neanderfunk/FirmwareConfigs -b v2026.1.x
 cd FirmwareConfigs
 ```
 

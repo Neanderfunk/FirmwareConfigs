@@ -1,6 +1,6 @@
 # patches/ – Neanderfunk-eigene Änderungen an Gluon
 
-*Patches für Gluon v2025.1.x, die nur Freifunk im Neanderland braucht. Was
+*Patches für Gluon v2026.1.x, die nur Freifunk im Neanderland braucht. Was
 auch anderen nützt, liegt in eigenen Repos, siehe unten.*
 
 ## Wo die Patches liegen
@@ -30,7 +30,7 @@ Die Reihenfolge steht nur in `prepare.sh`.
 
 | Skript | Phase | Zweck |
 | --- | --- | --- |
-| `build/add-gluon-package-patches.sh` | pre-update | Paketpatch für packages/gluon: `/etc/opkg/keys` beim Autoupdater-Upgrade löschen |
+| `build/bump-gluon-modules.sh` | pre-update | Modul-Pins von Gluon v2026.1 auf den Stand von main (OpenWrt v25.12.7); entfällt mit dem nächsten Stand von v2026.1.x |
 | `build/patch-gluon-makefiles.sh` | post-update | Gluon-Makefile: `GLUON_TARGETS` per override und `.config` bei gleichem Inhalt mit alter mtime; `scripts/clean_output.lua` behält die Paketausgabe bei weiteren Sites; OpenWrt `include/image.mk` baut Initramfs-Kernel nur für Geräte, deren Images ihn brauchen |
 
 ## Abhängigkeiten

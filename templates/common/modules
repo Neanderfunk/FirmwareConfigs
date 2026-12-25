@@ -1,19 +1,21 @@
-# Feeds fuer Gluon 2025.1.
+# Feeds fuer Gluon 2026.1.
 #
 # ffac ist entfallen: die ffac-Pakete sind in die community-packages gewandert
 # (ffac-ssid-changer, ffac-autoupdater-wifi-fallback und die uebrigen liegen
 # dort). Ein eigener Feed dafuer wuerde dieselben Pakete ein zweites Mal
 # einbringen.
 #
-# community traegt ausserdem ff-mesh-vpn-tunneldigger. Tunneldigger ist in
+# community traegt ausserdem ff-mesh-vpn-tunneldigger. Tunneldigger ist seit
 # Gluon 2025.1 kein Kernbestandteil mehr (#3109) und dorthin verschoben worden.
-# Einen Zweig v2025.1.x gibt es dort nicht, gepinnt ist ein Stand von main.
+# Einen Zweig v2026.1.x gibt es dort nicht, gepinnt ist ein Stand von main.
+#
+# neanderfunk: steht noch auf v2025.1.x, bis es dort v2026.1.x gibt.
 GLUON_SITE_FEEDS="neanderfunk community"
 
 PACKAGES_NEANDERFUNK_REPO=https://github.com/Neanderfunk/packages.git
 PACKAGES_NEANDERFUNK_BRANCH=v2025.1.x
-PACKAGES_NEANDERFUNK_COMMIT=fc9ae403b785290fd3063d627b91f0e5bcaa38eb
+PACKAGES_NEANDERFUNK_COMMIT=4e6d5b7fce777bfe39f991cbbd839322dacfab4e
 
 PACKAGES_COMMUNITY_REPO=https://github.com/freifunk-gluon/community-packages.git
 PACKAGES_COMMUNITY_BRANCH=main
-PACKAGES_COMMUNITY_COMMIT=190013183d72a961784f5155901c1af30d7d3ed3
+PACKAGES_COMMUNITY_COMMIT=fcb8df880efbc90df79ec763bc41049c20c96e02
