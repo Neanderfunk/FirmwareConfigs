@@ -1,4 +1,4 @@
-# Firmware-Repository Eulenfunk / Neanderfunk
+# Firmware-Konfiguration Neanderfunk
 
 Freifunk-Firmware für Freifunk Düsseldorf-Flingern und Freifunk im Neanderland
 (Neanderfunk), gebaut mit Gluon. Dieses Repository ist die **Konfiguration**:
@@ -30,7 +30,9 @@ rootless overlayfs Worker) samt Rohdaten liegt im
 - Parallelbetrieb (`WORKERS` > 1) braucht zusätzlich rootless overlayfs, siehe
   `docs/build-sh.md` im ParallelBuildsystem, Kapitel 7.9. Fehlt es, bricht
   `build.sh` ab; seriell baut es dann nur mit `--force` oder `WORKERS=1`.
-- `build.sh` prüft das alles vorab und nennt fehlende Teile auf einmal.
+- `build.sh` prüft vorab die eigenen Werkzeuge, die Schlüssel und den
+  Parallelbetrieb und nennt alles Fehlende auf einmal. Die Abhängigkeiten von
+  Gluon und OpenWrt prüft es nicht.
 
 ### Einrichten
 
