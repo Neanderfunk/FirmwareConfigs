@@ -8,13 +8,11 @@
 # community traegt ausserdem ff-mesh-vpn-tunneldigger. Tunneldigger ist seit
 # Gluon 2025.1 kein Kernbestandteil mehr (#3109) und dorthin verschoben worden.
 # Einen Zweig v2026.1.x gibt es dort nicht, gepinnt ist ein Stand von main.
-#
-# neanderfunk: steht noch auf v2025.1.x, bis es dort v2026.1.x gibt.
 GLUON_SITE_FEEDS="neanderfunk community"
 
 PACKAGES_NEANDERFUNK_REPO=https://github.com/Neanderfunk/packages.git
-PACKAGES_NEANDERFUNK_BRANCH=v2025.1.x
-PACKAGES_NEANDERFUNK_COMMIT=4e6d5b7fce777bfe39f991cbbd839322dacfab4e
+PACKAGES_NEANDERFUNK_BRANCH=v2026.1.x
+PACKAGES_NEANDERFUNK_COMMIT=51212b219f8e5824111de743b7dc55d64be5a9e7
 
 PACKAGES_COMMUNITY_REPO=https://github.com/freifunk-gluon/community-packages.git
 PACKAGES_COMMUNITY_BRANCH=main
