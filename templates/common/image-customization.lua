@@ -450,6 +450,16 @@ if device({
     packages {'ethtool'}                 -- openwrt
 end
 
+-- Aruba AP-324/AP-325: Wird beim Einschalten der Reset-Taster gehalten, loescht
+-- der Bootloader (APBoot) beide Images und seine Umgebung, das Geraet startet
+-- dann nicht mehr. Das Paket setzt dort einmalig disable_reset_button=yes
+-- (25.12.2026, mangels Geraet nicht selbst getestet).
+if device({
+    'aruba-ap-32x',
+}) then
+    packages {'ffac-ap325-no-reset-wipe'} -- community
+end
+
 if target('x86', '64') then
     -- Guest Agent fuer QEMU und VMware
     packages {
