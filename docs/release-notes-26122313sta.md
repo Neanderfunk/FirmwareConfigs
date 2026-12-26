@@ -14,6 +14,8 @@ automatische Updates.
   Installationsanleitung.
 - **[Firmware-Server](https://firmware.neanderfunk.de/firmware/)**: alle Images,
   auch frühere Versionen.
+- **[Geräteliste](https://github.com/Neanderfunk/FirmwareConfigs/blob/v2025.1.x/docs/geraete-26122313sta.md)**:
+  alle Modelle, für die es diese Version gibt, nach Hersteller sortiert.
 
 **Auto-Update:** Router mit eingeschaltetem Auto-Update holen sich diese
 Version von selbst. Einstellungen, Knotenname und Ort bleiben erhalten.
