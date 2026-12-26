@@ -5,9 +5,9 @@ Hersteller. Image und Anleitung findest du im
 Die Liste ist keine Kaufempfehlung. Wenn du noch einen Router suchst, hilft die
 [Routerwahl](https://router.neanderfunk.de/).
 
-- **Auto-Update:** Bei „nein“ musst du Updates selbst einspielen.
 - **Baugleich mit:** Das Modell wird auch unter einem anderen Namen verkauft und
   benutzt dasselbe Image.
+- **Kein Auto-Update:** Bei diesem Modell musst du Updates selbst einspielen.
 - **Eingeschränkt:** Gluon, die Basis unserer Firmware, führt das Modell mit
   einem Vorbehalt. Das kann eine Kleinigkeit sein wie eine LED ohne Funktion,
   aber auch knapper Speicher, eine Installation nur mit geöffnetem Gehäuse oder
