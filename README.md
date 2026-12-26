@@ -73,7 +73,7 @@ Quelle, etwa ein lokaler Spiegel, geht über `GLUON_REPO` (Umgebung oder
 | `*.local.conf` | eigene Auswahlen eines Hosts, etwa `domains-turnaround.local.conf`; von Git ignoriert, damit `build-info.txt` den Checkout als sauber meldet |
 | `targets.conf` | welche Hardware (`GLUON_TARGETS`, `-` davor schaltet aus) |
 | `targets-probe.conf` | kleine Auswahl für die ersten Bauten mit 2026.1 (`scripts/bau broken 2026.1 --targets targets-probe.conf`) |
-| `targets-testbed.conf` | nur die Targets mit Testgerät, für Zwischenstände (`scripts/bau broken 2026.1 --targets targets-testbed.conf`) |
+| `targets-testbed.conf` | Targets mit Testgerät und das der FRITZ!Box 4040, für Zwischenstände (`scripts/bau broken 2026.1 --targets targets-testbed.conf`) |
 | `domains-multi-bro.conf` | welche Domains: `SITES_FILE`, `DOMAINS_INCLUDE`/`EXCLUDE`; Branch broken, `domains-multi.conf` für stable |
 | `sites.nefall.multi*` | die Bauzeilen (mit und ohne SSH-Schlüssel), Vorlage `templates/multidomain/` |
 
