@@ -28,8 +28,9 @@ Vorgehen:
    - sonst: Domain.
 3. Dazu kommen aus dem Export domain_names (anzeigename), hide_domain,
    domain_seed, neanderfunk_hostname_prefix, neanderfunk_legacy (mesh_id,
-   next_node_ip4, next_node_ip4_fest) und ddhcpd (nur bei an = true,
-   block_size nur, wenn der Export ihn nennt).
+   next_node_ip4, next_node_ip4_fest), ddhcpd (nur bei an = true,
+   block_size nur, wenn der Export ihn nennt) und neanderfunk_local_dns (nur
+   bei Domaenen mit feste_adressen in den Stammdaten).
 4. Probe: Site und Domain nach Gluons Regel zusammengefuehrt muessen fuer
    jede Domaene wieder die ausgefuellte Single-Domain-Fassung ergeben, bis
    auf die Schluessel aus 3. und die in_site-Pfade aus 2.
@@ -163,6 +164,7 @@ NUR_DOMAIN = [
     ("nodeplacer", "mirrors"),
     ("neanderfunk_map",),
     ("neanderfunk_domainhelper",),
+    ("neanderfunk_local_dns",),
 ]
 # ... und diese nur in der site.conf ("*" = beliebiger Schluessel).
 NUR_SITE = [
@@ -490,6 +492,11 @@ def main():
         if not d.get("dns_servers6"):
             fehler(f"{c}: dns_servers6 fehlt im Export, Stammdaten zu alt?")
         dd.setdefault("dns", {})["servers"] = list(d["dns_servers6"])
+        # Namen, die der dnsmasq des Knotens selbst beantwortet (Paket
+        # neanderfunk-local-dns), damit sie auch ohne Supernode gehen
+        if d.get("dns_lokal"):
+            dd["neanderfunk_local_dns"] = [{k: e[k] for k in ("name", "ip4", "ip6") if k in e}
+                                           for e in d["dns_lokal"]]
 
     for c, zusatz in DOMAIN_ZUSATZ.items():
         if c not in dom:
@@ -500,7 +507,8 @@ def main():
     eigene = [("domain_names",), ("hide_domain",), ("domain_seed",), ("site_code",),
               ("default_domain",), ("neanderfunk_hostname_prefix",),
               ("neanderfunk_legacy",), ("ddhcpd",), ("neanderfunk_map",),
-              ("neanderfunk_domainhelper",), ("dns", "servers")] + abweichend
+              ("neanderfunk_domainhelper",), ("neanderfunk_local_dns",),
+              ("dns", "servers")] + abweichend
     for c in domaenen:
         zusammen = zusammenfuehren(json.loads(json.dumps(site)), dom[c])
         # DOMAIN_ZUSATZ weicht absichtlich von der Single-Fassung ab
