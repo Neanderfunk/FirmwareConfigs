@@ -178,9 +178,6 @@ if [ "$PHASE" = "pre-update" ]; then
 
   for repo in $PATCHREPOS; do fetch_patchrepo "$repo"; done
 
-  # Zuerst die Modul-Pins: "make update" holt danach genau diese Staende.
-  run_patch build/bump-gluon-modules.sh  "Modul-Pins (OpenWrt, Feeds)"
-
   for repo in $PATCHREPOS; do apply_patchrepo "$repo"; done
 
   echo

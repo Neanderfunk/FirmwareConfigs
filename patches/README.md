@@ -21,7 +21,7 @@ gepinnten Commit nach `patch-repos/<name>` neben dem Gluon-Baum und ruft in
 beiden Phasen erst deren `apply.sh` auf, dann die Skripte hier:
 
 - **pre-update**, vor Gluons `make update`: legt Dateien ab, die
-  `make update` auf die Module anwendet.
+  `make update` auf die Module anwendet. Zurzeit nur aus den Patch-Repos.
 - **post-update**, danach.
 
 Die Reihenfolge steht nur in `prepare.sh`.
@@ -30,7 +30,6 @@ Die Reihenfolge steht nur in `prepare.sh`.
 
 | Skript | Phase | Zweck |
 | --- | --- | --- |
-| `build/bump-gluon-modules.sh` | pre-update | Modul-Pins von Gluon v2026.1 auf den Stand von main (OpenWrt v25.12.7); entfällt mit dem nächsten Stand von v2026.1.x |
 | `build/patch-gluon-makefiles.sh` | post-update | Gluon-Makefile: `GLUON_TARGETS` per override und `.config` bei gleichem Inhalt mit alter mtime; `scripts/clean_output.lua` behält die Paketausgabe bei weiteren Sites; OpenWrt `include/image.mk` baut Initramfs-Kernel nur für Geräte, deren Images ihn brauchen |
 
 ## Abhängigkeiten
