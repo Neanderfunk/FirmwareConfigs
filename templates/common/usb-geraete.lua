@@ -1,5 +1,5 @@
 -- ERZEUGT von scripts/usb-geraete.py, nicht von Hand aendern.
--- Stand: gluon=bdba980ae21a openwrt=28b2ec11ef18 hardware=7e15cdc8f47d
+-- Stand: gluon=bdba980ae21a openwrt=28b2ec11ef18 hardware=e986df3065dd
 -- Gluon-Geraete mit USB-Port: OpenWrt-Profil bringt einen USB-Host-Treiber
 -- mit UND der Device-Tree schaltet einen USB-Knoten ein.
 -- Eingebunden von image-customization.lua per include(); gibt zwei
