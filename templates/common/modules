@@ -12,7 +12,7 @@ GLUON_SITE_FEEDS="neanderfunk community"
 
 PACKAGES_NEANDERFUNK_REPO=https://github.com/Neanderfunk/packages.git
 PACKAGES_NEANDERFUNK_BRANCH=v2026.1.x
-PACKAGES_NEANDERFUNK_COMMIT=9e6f59dd3bb3d7f483388ee9c194b773eafffcdb
+PACKAGES_NEANDERFUNK_COMMIT=e084ae228b24ebe7a123a6249cece3f5b8f88ddf
 
 PACKAGES_COMMUNITY_REPO=https://github.com/freifunk-gluon/community-packages.git
 PACKAGES_COMMUNITY_BRANCH=main
