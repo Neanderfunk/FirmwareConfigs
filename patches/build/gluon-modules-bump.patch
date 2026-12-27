@@ -1,7 +1,8 @@
 Module auf den Stand von Gluon main ee18aeb7 (20.12.2026)
 
-Der Zweig v2026.1.x steht noch auf dem Release v2026.1 (02a62062). Auf main
-liegen darueber nur die Commits f549b406, a90951f5 und dce1a8ce, die allein
+Der Zweig v2026.1.x hat noch die Module des Releases v2026.1, der Backport
+(freifunk-gluon/gluon#3908, dieselben drei Pins) ist am 27.12.2026 offen. Auf main
+liegen dazu nur die Commits f549b406, a90951f5 und dce1a8ce, die allein
 diese Datei aendern: OpenWrt v25.12.7 samt Sicherheitskorrekturen, dazu die
 Feeds gluon und packages. gluon-patches-fixes security/check-openwrt-stand
 verlangt diesen OpenWrt-Stand.
