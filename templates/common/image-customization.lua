@@ -378,6 +378,8 @@ pkgs_hid = {
 
 pkgs_usb_serial = {
     'kmod-usb-serial',
+    'kmod-usb-serial-ch341',  -- /dev/ttyUSB*, guenstige Wandler und LoRa-Boards (28.12.2026)
+    'kmod-usb-serial-cp210x', -- /dev/ttyUSB*, viele LoRa-Boards (28.12.2026)
     'kmod-usb-serial-ftdi',
     'kmod-usb-serial-pl2303',
     'kmod-usb-acm',         -- /dev/ttyACM*, etwa LoRa-Boards; kaeme auch ueber ffac-update-location-gps, hier ausdruecklich (28.12.2026)
