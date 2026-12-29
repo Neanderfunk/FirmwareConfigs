@@ -7,8 +7,8 @@ Site-Templates, Domains, Targets, eigene Patches und Schlüssel. Gebaut wird mit
 wie dessen `build.sh` arbeitet, steht dort in `docs/build-sh.md`. Die Patches,
 die auch anderen nützen, liegen in eigenen Repos, siehe `patches/README.md`.
 
-**Stand 28.12.2026:** Standard-Branch ist `v2026.1.x` (Gluon 2026.1), noch in der
-Testphase. Die aktuelle stable-Firmware kommt aus dem Branch `v2025.1.x`.
+**Stand 30.12.2026:** Standard-Branch ist `v2026.1.x` (Gluon 2026.1). Daraus kommt
+die aktuelle stable-Firmware `26122905sta`. Der Vorgänger ist `v2025.1.x`.
 
 Bis September 2026 hieß dieses Repository `Neanderfunk/firmware`. Alte Links und
 Git-Remotes leitet GitHub auf `Neanderfunk/FirmwareConfigs` weiter.
