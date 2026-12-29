@@ -465,6 +465,72 @@ if include_usb then
     packages {'ffka-gluon-web-usb-wan-hotplug', 'ffac-update-location-gps'}  -- beide community
 end
 
+-- Shoutbox (29.12.2026): Router ab 256 MB RAM, auch ohne USB und ohne
+-- MeshCore-Modul, dazu fuenf Modelle mit 128 MB, USB und sparsamem WLAN (nur
+-- ath9k). Bedarf im schlimmsten Fall rund 8 MB, ab Werk ausgeschaltet. Den
+-- Treiber fuer das Modul bringt pkgs_usb_serial oben mit.
+-- Zum Erproben nur in broken-Bauten im Image: build.sh setzt in allen
+-- Vorlagen den Branch der sites-Datei fuer das Wort unten ein. Bei stable
+-- liegt sie nur im Paketfeed und laesst sich mit apk nachinstallieren
+-- (feed_packages, gluon-patches-fixes build/feed-packages). Fuer stable die
+-- Abfrage streichen, wenn das Paket freigegeben ist.
+-- Targets, auf denen jedes unserer Geraete mindestens 256 MB hat, stehen
+-- ganz da, sonst die Modelle (Geraetedatenbank und Device-Tree).
+local nur_broken = 'RELBRANCH' == 'broken'
+local shoutbox = target('mediatek') or target('qualcommax')
+    or target('ipq40xx', 'generic') or target('ipq806x')
+    or target('mpc85xx', 'p1020') or target('rockchip')
+    or target('bcm27xx', 'bcm2710') or target('bcm27xx', 'bcm2711')
+    or target('x86', '64')
+    or device({
+        -- ath79
+        'd-link-dap-2680-a1',
+        'd-link-dap-2695-a1',
+        'extreme-networks-ws-ap3805i',
+        'zyxel-nbg6716',
+        -- ipq40xx-mikrotik
+        'mikrotik-sxtsq-5-ac-rbsxtsqg-5acd',
+        -- mpc85xx-p1010
+        'enterasys-ws-ap3715i',
+        -- ramips-mt7621
+        'asus-rt-ax53u',
+        'cudy-m1800',
+        'cudy-x6-v1',
+        'cudy-x6-v2',
+        'd-link-covr-x1860-a1',
+        'd-link-dap-x1860-a1',
+        'genexis-pulse-ex400',
+        'gl.inet-gl-mt1300',
+        'mikrotik-routerboard-750gr3',
+        'netgear-eax12',
+        'netgear-wax202',
+        'tp-link-eap613-v1',
+        'totolink-x5000r',
+        'ubiquiti-edgerouter-x-ka',
+        'ubiquiti-edgerouter-x-sfp-ka',
+        'ubiquiti-unifi-6-lite',
+        'xiaomi-mi-router-3g',
+        'zbtlink-zbt-wg3526-16m',
+        'zbtlink-zbt-wg3526-32m',
+        'zyxel-nwa50ax',
+        'zyxel-nwa55axe',
+        'zyxel-wsm20',
+        -- 128 MB RAM
+        'avm-fritz-box-7360-v2',
+        'avm-fritz-box-7362-sl',
+        'gl.inet-gl-ar300m-nor',
+        'gl.inet-gl-xe300',
+        'netgear-wndr3800',
+    })
+
+if shoutbox then
+    if nur_broken then
+        packages {'neanderfunk-shoutbox'}
+    else
+        feed_packages {'neanderfunk-shoutbox'}
+    end
+end
+
 -- VORUEBERGEHEND (14.09.2026): ethtool auf den Geraeten mit Realtek RTL8221B
 -- am 2,5G-Port (TR3000 laut DTS; WR3000H v1 und M3000 laut OpenWrt-Forum,
 -- neuere Revisionen teils mit Motorcomm YT8821). Nicht noetig bei GL-MT3000,
