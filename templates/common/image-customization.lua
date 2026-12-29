@@ -275,8 +275,11 @@ local lowflash = device({
 -- Seit Gluon 2026.1 'tiny' wegen des Flashs, aber mit 128 MB RAM. Sie hatten
 -- unter 2025.1 WPA3, OWE und usteer und behalten sie, siehe Reihenfolge oben.
 -- Gebaut mit 26122515bro: CPE710 v2 passt, C6 v2 hat 384 KB Overlay (unter
--- OVERLAY_WARN_KB), am Geraet noch nicht getestet. Reicht das nicht, faellt beim
--- C6 v2 wpa3 weg (232 KB).
+-- OVERLAY_WARN_KB). Am Geraet gelesen (29.12.2026, zwei Stueck): davon sind 112 KB
+-- frei, der Rest ist Reserve von jffs2 (3 Bloecke, 192 KB) und Einstellungen.
+-- GRENZE (29.12.2026): Bleiben am C6 v2 weniger als 100 KB frei, faellt dort
+-- wpa3 weg, damit auch OWE (232 KB). Ein Block sind 64 KB, also gilt das,
+-- sobald die Overlay-Pruefung im Bau weniger als 384 KB meldet.
 local tiny_genug_ram = device({
     'tp-link-archer-c6-v2-eu-ru-jp',
     'tp-link-cpe710-v2',
