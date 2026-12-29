@@ -308,7 +308,19 @@ local wenig_overlay = device({
     'ubiquiti-nanostation-m-xw',       -- ath79, 8 MB Flash
 })
 
-if wenig_overlay then
+-- Knappes Overlay (448 bis 576 KB im Lauf 26122905sta): hier faellt nur der
+-- Paketmanager weg (29.12.2026). Das bringt rund 128 KB (gemessen am UniFi AP)
+-- und niemand kann das Overlay mit Paketen fuellen. tls bleibt.
+local ohne_apk = device({
+    'd-link-dir-505',                  -- ath79, 8 MB Flash
+    'librerouter-v1',                  -- ath79
+    'tp-link-tl-wdr3500-v1',           -- ath79, 8 MB Flash
+    'tp-link-tl-wdr3600-v1',           -- ath79, 8 MB Flash
+    'tp-link-tl-wdr4300-v1',           -- ath79, 8 MB Flash
+    'ubiquiti-nanostation-loco-m-xw',  -- ath79, 8 MB Flash
+})
+
+if wenig_overlay or ohne_apk then
     packages {
         '-apk-mbedtls',                -- openwrt
         '-apk',                        -- openwrt
