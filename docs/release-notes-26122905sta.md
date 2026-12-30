@@ -5,6 +5,9 @@
 Version `26122905sta`. Unsere erste stabile Version auf Gluon 2026.1, mit
 OpenWrt 25.12 und Linux 6.12.
 
+Mehr dazu im Blog:
+[Gluon 2026.1: neue Firmware für Freifunk-Router](https://neanderfunk.de/gluon-2026-1-neue-firmware-fuer-freifunk-router/)
+
 **Wo es die Firmware gibt:**
 
 - **[Community-Downloader](https://routersoftware.neanderfunk.de/)**:
@@ -128,4 +131,4 @@ Diese neuen Modelle hatten wir nicht selbst in der Hand. Rückmeldungen helfen u
   Wer schon Freifunk-Firmware darauf hat, kann wie gewohnt aktualisieren.
 - Linksys E8450 (UBI) bekommt weiter keine automatischen Updates.
 - Extreme Networks AP3825i: Nach dem Update kann der erste Start bis zu
-  10 Minuten dauern. Bitte solange nicht den Strom ziehen.
+  10 Minuten dauern.
