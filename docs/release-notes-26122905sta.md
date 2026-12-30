@@ -17,9 +17,9 @@ Mehr dazu im Blog:
 - **[Geräteliste](https://github.com/Neanderfunk/FirmwareConfigs/blob/v2026.1.x/docs/geraete-26122905sta.md)**:
   alle Modelle, für die es diese Version gibt, nach Hersteller sortiert.
 
-**Auto-Update:** Diese Version ist zunächst für neue Router und zum
-Aktualisieren von Hand. Router im Netz bekommen sie noch nicht automatisch, das
-folgt später.
+**Auto-Update:** Router im Netz bekommen diese Version seit dem 30.12.2026,
+21:26 Uhr, automatisch, wenn das Auto-Update eingeschaltet ist. Dabei starten sie
+einmal neu.
 
 Diese Release Notes beschreiben, was sich seit `26122313sta`
 ([Release Notes](https://github.com/Neanderfunk/FirmwareConfigs/releases/tag/gluon-release-v2025.1.3-11-gac283df_26122313sta))
