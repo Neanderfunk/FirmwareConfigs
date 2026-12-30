@@ -10,8 +10,7 @@ OpenWrt 25.12 und Linux 6.12.
 - **[Community-Downloader](https://routersoftware.neanderfunk.de/)**:
   Routermodell auswählen, Image herunterladen. Für viele Geräte mit
   Installationsanleitung.
-- **[Firmware-Server](https://firmware.neanderfunk.de/firmware/)**: alle Images,
-  auch frühere Versionen.
+- **[Firmware-Server](https://firmware.neanderfunk.de/firmware/)**: alle Images.
 - **[Geräteliste](https://github.com/Neanderfunk/FirmwareConfigs/blob/v2026.1.x/docs/geraete-26122905sta.md)**:
   alle Modelle, für die es diese Version gibt, nach Hersteller sortiert.
 
@@ -56,9 +55,6 @@ Rückmeldungen bitte an:
 - **Feste Adresse im Heimrouter:** Der Freifunk-Router meldet sich am WAN mit
   einer anderen DHCP-Kennung (IPv4 und IPv6). Wer ihm im Heimrouter eine feste
   Adresse gegeben hat, muss sie neu zuordnen.
-- **Update nur ab v2023.2:** Wer eine ältere Version ab v2022.1 hat, installiert
-  erst die [2025.1 vom Firmware-Server](https://firmware.neanderfunk.de/firmware/stable.2025.1.3-26122313sta/ffnef-multi/sysupgrade/).
-  Ist die Version noch älter, installiere den Router neu.
 - **Router von einer anderen Community:** Übernimm die alten Einstellungen
   nicht, sondern installiere neu (`sysupgrade -n`).
 - **apk statt opkg:** Der Paketmanager heißt jetzt `apk`. Selbst installierte
@@ -84,9 +80,6 @@ Was "eingeschränkt" heißt, steht oben in der
 
 Diese neuen Modelle hatten wir nicht selbst in der Hand. Rückmeldungen helfen uns.
 
-Der Zyxel NWA55AXE läuft jetzt ohne Einschränkung, den Setup-Mode erreicht man
-dort über das Netz.
-
 ## Setup-Mode
 
 - **Am Heimrouter:** Findet der Router am LAN-Port einen anderen DHCP-Server,
@@ -95,18 +88,10 @@ dort über das Netz.
   im Browser die IP-Adresse, die dort steht, mit `http://` davor.
 - **Kein SSH am Heimrouter:** Dort ist im Setup-Mode nur die Einrichtungsseite
   offen. Steckt das Kabel direkt am Rechner, geht auch SSH.
-- **Im Freifunk-Netz** selbst ist die Einrichtungsseite nicht erreichbar. Steck
-  den neuen Router an den Heimrouter oder direkt an den Rechner.
-- **Nach dem Einrichten** kommt das Kabel vom Heimrouter an den WAN-Port. Nur
-  Geräte mit einem einzigen Port bleiben so gesteckt.
 - **Ohne Eingabe** startet er am Heimrouter nach 20 Minuten neu, sonst wie bisher
   nach 24 Stunden.
 - **Direkt am Rechner** geht es wie gewohnt: `http://192.168.1.1` (nicht https),
   nach rund 15 Sekunden.
-- **Mehrere neue Router am selben Switch:** Einer hat die 192.168.1.1. Ist er
-  eingerichtet, übernimmt nach etwa einer Minute der nächste. Welcher gerade
-  antwortet, zeigt der Name auf der Seite. Das klappt nur, wenn alle schon diese
-  Firmware haben.
 
 ## Speicher und Geräte
 
