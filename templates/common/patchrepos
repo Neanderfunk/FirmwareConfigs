@@ -13,7 +13,7 @@ PATCHREPOS="hardware fixes packages"
 
 PATCHREPO_HARDWARE_REPO=https://github.com/Neanderfunk/gluon-patches-hardware.git
 PATCHREPO_HARDWARE_BRANCH=v2026.1.x
-PATCHREPO_HARDWARE_COMMIT=eab368fe66012a178ee2c177e90b327a630f5490
+PATCHREPO_HARDWARE_COMMIT=c22e1664dd8edd9085920b51663673eb8c9ddfc9
 
 PATCHREPO_FIXES_REPO=https://github.com/Neanderfunk/gluon-patches-fixes.git
 PATCHREPO_FIXES_BRANCH=v2026.1.x
