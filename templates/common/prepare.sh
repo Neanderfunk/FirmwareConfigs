@@ -190,6 +190,67 @@ for repo in $PATCHREPOS; do apply_patchrepo "$repo"; done
 
 run_patch build/patch-gluon-makefiles.sh     "Gluon-Makefile, Build-Ausgabe und Initramfs"
 
+# --- Archer-C7-Familie: LAN-Ports einzeln -------------------------------
+#
+# neanderfunk-port-roles legt auf diesen Modellen je LAN-Port VLANs im Switch an.
+# Das passt nur zu genau dieser Belegung aus board.d/02_network. Stellt OpenWrt
+# ein Modell auf DSA um (echte Ports lan1 bis lan4), waeren aufgeteilte LAN-Ports
+# nach dem Update tot, und ein Uplink nur ueber einen LAN-Port waere weg. Der
+# Autoupdater haelt solche Knoten nicht auf, er uebergeht die compat_version.
+#
+# Bricht der Bau hier ab: docs/versionswechsel-pruefung.md im Paketfeed
+# (Abschnitt "LAN-Ports einzeln auf der Archer-C7-Familie") abarbeiten, den
+# Wechsel am Geraet testen und erst dann die Belegung hier nachziehen.
+C7_EIN_CPU_PORT='ucidef_add_switch "switch0" "0@eth0" "2:lan:1" "3:lan:2" "4:lan:3" "5:lan:4" "1:wan"'
+C7_ZWEI_CPU_PORTS='ucidef_add_switch "switch0" "0u@eth1" "2:lan" "3:lan" "4:lan" "5:lan" "6u@eth0" "1:wan"'
+
+# Belegung eines Boards aus setup_interfaces(), auf eine Zeile gebracht
+c7_belegung ()
+{
+  awk -v board="$1" '
+    /setup_interfaces\(\)/ { drin = 1; next }
+    drin && /^}/ { exit }
+    !drin { next }
+    { gsub(/\\$/, ""); text = text " " $0 }
+    /;;/ {
+      kopf = text; sub(/\).*/, "", kopf); rumpf = substr(text, length(kopf) + 2)
+      n = split(kopf, namen, /[ \t|]+/)
+      for (i = 1; i <= n; i++) if (namen[i] == board) {
+        sub(/;;.*/, "", rumpf); gsub(/[ \t]+/, " ", rumpf); gsub(/^ | $/, "", rumpf)
+        print rumpf; exit
+      }
+      text = ""
+    }' "$2"
+}
+
+c7_ports_pruefen ()
+{
+  local netz board soll ist datei fehler=0
+  netz="$GLUON_DIR/openwrt/target/linux/ath79/generic/base-files/etc/board.d/02_network"
+  [ -f "$netz" ] || abort "C7-Ports: $netz fehlt."
+  for datei in 024-neanderfunk-switch-ports-dsa 025-neanderfunk-switch-ports; do
+    [ -x "$GLUON_DIR/packages/neanderfunk/neanderfunk-port-roles/luasrc/lib/gluon/upgrade/$datei" ] \
+      || { echo "  $datei fehlt im Feed oder ist nicht ausfuehrbar"; fehler=1; }
+  done
+  while read -r board soll; do
+    ist="$(c7_belegung "$board" "$netz")"
+    [ "$ist" = "$soll" ] && continue
+    echo "  $board: Belegung geaendert"
+    echo "    erwartet: $soll"
+    echo "    jetzt:    ${ist:-(nicht gefunden)}"
+    fehler=1
+  done <<EOF
+tplink,archer-c5-v1 $C7_ZWEI_CPU_PORTS
+tplink,archer-c7-v2 $C7_ZWEI_CPU_PORTS
+tplink,archer-c7-v4 $C7_EIN_CPU_PORT
+tplink,archer-c7-v5 $C7_EIN_CPU_PORT
+tplink,archer-a7-v5 $C7_EIN_CPU_PORT
+EOF
+  [ $fehler = 0 ] || abort "C7-Ports: Aufgeteilte LAN-Ports waeren nach dem Update ohne Funktion, siehe Kommentar in prepare.sh."
+  echo "C7-Ports: Switch-Belegung wie erwartet, Upgrade-Skripte vorhanden."
+}
+c7_ports_pruefen
+
 # --- USB-Geraeteliste ---------------------------------------------------
 #
 # usb-geraete.lua (eingebunden von image-customization.lua) haengt an drei
